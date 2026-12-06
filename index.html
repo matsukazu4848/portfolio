@@ -1550,7 +1550,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
             <p>プロダクト</p>
           </div>
         </div>
-        <div class="folder reveal" data-d="3" data-hero="assets/gokan-01.webp" onclick="go('gokan')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('gokan');}" tabindex="0" role="button" aria-label="Gokan">
+        <div class="folder reveal" data-d="3" data-hero="assets/gokan-01.webp" onclick="location.href='gokan/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='gokan/';}" tabindex="0" role="link" aria-label="Gokan">
           <div class="folder-vis" style="view-transition-name:vt-gokan" data-desc="“無駄の余白”を五感で感じる共創空間。今の学生に足りないものから逆算した空間設計。">
             <img class="folder-back" src="assets/folder-back.svg" alt="">
             <div class="folder-sheet"><img src="assets/gokan-01.webp" alt=""></div>
@@ -3105,6 +3105,7 @@ const viewScroll={};                                  // last scroll position pe
 const hashFor=id=>id==='home'?'':'#/'+id;
 function routeFromHash(){
   const id=location.hash.replace(/^#\/?/,'');
+  if(id==='gokan'){location.replace('gokan/');return 'home';}   // 五感は専用ページへ移した
   return views[id]?id:'home';
 }
 function applyRoute(id,target,restoreY){

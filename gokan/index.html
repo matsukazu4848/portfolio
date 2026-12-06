@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五感 ― 無駄の余白を、五感で感じる共創空間 | Kazuma Matsumura</title>
+<meta name="description" content="千葉工業大学 津田沼キャンパスの芝生広場に、学生・地域の人・企業が共にものをつくる施設を設計した。模型を動かしながら読む建築作品。">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 建築事務所のプレゼンのように、背景→提案→空間→裏付けの順で静かに説明する
+   IDEA: 知らない人が「どこに・なぜ・何を・どう」を順にたどれる。模型は説明の代わりに動く
+   PICTURE: ページの背後に1つの3D模型。章ごとに見え方が変わる（空から→白い模型→色分け→歩く→夜→断面→骨組み）
+   COLOUR and TYPE: 紙の白・墨・芝の緑（#3f7a3a）・土の茶。Zen Kaku Gothic New＋Outfit
+   LAYOUT: 3Dの章は文字を小さな札に、紙の章は図面とデータを大きく */
+:root{color-scheme:light;--paper:#F5F3EE;--paper2:#ECE9E2;--ink:#1d2421;--sub:#5d6661;--grass:#3f7a3a;--grass2:#dcebd9;--earth:#8a6a48;--line:rgba(29,36,33,.12);--card:rgba(250,249,245,.92);--dark:#121614;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none;visibility:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 'Zen Kaku Gothic New',-apple-system,'Hiragino Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e2a93b;outline-offset:3px}
+.label{font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--grass)}
+.act{font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--sub)}
+.h{font-weight:900;font-size:clamp(26px,4vw,42px);line-height:1.38;letter-spacing:.01em;margin:.35em 0 .5em;text-wrap:balance}
+.lead{font-size:16px;line-height:1.95;color:var(--sub);max-width:62ch;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y;transition:opacity .6s;filter:saturate(.92) sepia(.05)}
+body.no3d #c{opacity:0}
+#poster{position:fixed;inset:0;z-index:0;background:#d9dfe2 center/cover no-repeat;transition:opacity 1.2s}
+body.ready #poster{opacity:0;pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(30,25,15,.2) 100%)}
+#fade{position:fixed;inset:0;pointer-events:none;z-index:0;background:#eef1ee;opacity:0}
+#shade{position:fixed;inset:0;pointer-events:none;z-index:0;background:#0b0d0c;opacity:0}
+#phone{position:fixed;left:50%;top:50%;width:min(240px,46vw);aspect-ratio:9/19;transform:translate(-50%,-50%);border-radius:34px;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(160deg,#cfe3ff,#8fb0e6 45%,#5b78b8);box-shadow:0 0 80px 20px rgba(120,160,230,.35),0 0 0 7px #111}
+#phone i{position:absolute;left:12%;right:12%;height:9%;border-radius:12px;background:rgba(255,255,255,.55)}
+#load{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:20;background:rgba(0,0,0,.06);transition:opacity .6s}
+#load i{display:block;height:100%;width:0;background:var(--grass);transition:width .3s}
+body.ready #load{opacity:0}
+#lbls{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}
+.lb.on{opacity:1}
+.lb.tag{display:flex;align-items:center;gap:6px}
+.lb.tag i{width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3);flex:none}
+.lb.tag b{font-size:13px;font-weight:700;background:rgba(250,249,245,.94);padding:3px 10px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.lb.tag small{font-weight:500;color:var(--sub);margin-left:6px;font-size:12px}
+.lb.big b{font-size:15px;padding:5px 14px}
+.lb.mk i{display:block;width:26px;height:26px;border-radius:50%;background:rgba(226,169,59,.9);border:3px solid #fff;animation:mk 1.8s infinite}
+@keyframes mk{0%{box-shadow:0 0 0 0 rgba(226,169,59,.65)}100%{box-shadow:0 0 0 26px rgba(226,169,59,0)}}
+.lb.room b{font-size:12px;font-weight:700;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:6px;transform:translate(-50%,-50%);display:block;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+main{position:relative;z-index:2}
+.ch{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+.paper{background:var(--paper);position:relative}
+.paper2{background:var(--paper2);position:relative}
+.back{position:fixed;left:max(14px,2.4vw);top:max(12px,2vh);z-index:30;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(250,249,245,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+#toc{position:fixed;right:max(10px,1.6vw);top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+#toc a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--ink);min-height:22px;pointer-events:none}
+#toc a i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);transition:.25s;pointer-events:auto;cursor:pointer;outline:7px solid transparent}
+#toc a span{font-size:12px;font-weight:700;opacity:0;transform:translateX(6px);transition:.25s;background:rgba(250,249,245,.88);padding:1px 9px;border-radius:99px;white-space:nowrap}
+#toc a.on i{background:var(--grass);border-color:var(--grass);transform:scale(1.3)}
+#toc a.on span,#toc a:has(i:hover) span{opacity:1;transform:none}
+#toc .gap{height:8px}
+body.darkch #toc a i{border-color:#e9ece9}
+#snd{position:fixed;right:max(14px,2.4vw);bottom:max(14px,2.4vh);z-index:30;display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(250,249,245,.9);backdrop-filter:blur(8px);cursor:pointer;font-size:14px;font-weight:700}
+body.ready #snd{display:inline-flex}
+#snd b{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+#snd b i{width:3px;background:var(--sub);height:4px;border-radius:2px}
+#snd.on b i{background:var(--grass);animation:eq 1s infinite alternate}
+#snd.on b i:nth-child(2){animation-delay:.25s}#snd.on b i:nth-child(3){animation-delay:.5s}
+@keyframes eq{to{height:14px}}
+#hero{height:170vh}
+.hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,5vw,64px) clamp(56px,10vh,110px)}
+.hero-in .label{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero-title{font-weight:900;font-size:clamp(34px,6.2vw,80px);line-height:1.18;letter-spacing:.01em;margin:.25em 0 .3em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero-sub{font-size:clamp(16px,1.8vw,21px);font-weight:700;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5);margin:0;max-width:34em}
+.hero-what{font-size:clamp(13.5px,1.3vw,15px);color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.55);margin:14px 0 0;max-width:46em;line-height:1.8}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:'Outfit';font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:bob 2.2s var(--ease) infinite;white-space:nowrap}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,20,18,.62),rgba(15,20,18,0) 60%)}
+.hero-in>*:not(.hero-scrim):not(.hint){position:relative}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0}
+.facts div{background:var(--paper);padding:18px 20px}
+.facts dt{font-family:'Outfit';font-size:11px;letter-spacing:.14em;color:var(--grass);text-transform:uppercase;font-weight:600}
+.facts dd{margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.6}
+.facts dd small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.facts .w2{grid-column:span 2}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,20px);margin-top:clamp(36px,5vw,56px)}
+.acts a{display:block;text-decoration:none;color:var(--ink);border-top:2px solid var(--ink);padding-top:12px}
+.acts a b{display:block;font-size:17px;margin:2px 0}
+.acts a span{font-size:13.5px;color:var(--sub);line-height:1.7;display:block}
+.note{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(20px,7vh,72px);width:min(470px,calc(100vw - 32px));padding:22px 24px 20px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 10px 40px rgba(20,40,30,.14);opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.note.on{opacity:1;transform:none;pointer-events:auto}
+.note .label{display:block;margin-bottom:4px}
+.note h2,.note h3{font-weight:900;font-size:clamp(21px,2.6vw,28px);line-height:1.38;margin:.1em 0 .35em}
+.note p{margin:0;color:var(--sub);font-size:15px;line-height:1.85}
+.note p+p{margin-top:.5em}
+.note .k{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--grass2);color:var(--grass);margin-bottom:6px}
+.note ul{margin:.4em 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--sub);line-height:1.75}
+.note ul b{color:var(--ink)}
+.stepn{font-family:'Outfit';font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--sub)}
+.on{opacity:1!important}
+#q{height:auto}
+.qsec{padding:clamp(110px,16vw,200px) 0}
+.qs-big{font-weight:900;font-size:clamp(27px,6.4vw,74px);line-height:1.3;letter-spacing:.01em;margin:.3em 0 .7em}
+.qs-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);max-width:900px}
+.qs-cols p{margin:0;font-size:clamp(15px,1.5vw,17px);line-height:2;color:var(--sub)}
+.qs-end{font-weight:900;font-size:clamp(22px,3vw,34px);line-height:1.5;margin:clamp(48px,7vw,90px) 0 0;color:var(--grass)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.cut-lb b{background:rgba(255,255,255,.95)!important}
+.q-in{display:grid;place-items:center;text-align:center;color:#f1f3f1;padding:0 24px}
+.q-line{font-weight:900;font-size:clamp(28px,5.2vw,62px);line-height:1.35;margin:0;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.q-line.on{transform:none}
+.q-small{font-size:clamp(15px,1.7vw,18px);line-height:2;color:rgba(241,243,241,.72);max-width:34em;margin:26px auto 0;opacity:0;transition:opacity .7s}
+.q-end{font-weight:900;font-size:clamp(22px,3.4vw,38px);line-height:1.5;margin:0;opacity:0;transition:opacity .7s;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.q-stack{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}
+#site{height:340vh}#reading{height:440vh}#concept{height:440vh}#form{height:620vh}#comp{height:260vh}#walk{height:1100vh}#day{height:640vh}#koubou{height:300vh}#cut{height:340vh}#struct{height:300vh}#free{height:150vh}
+.tools{position:absolute;right:clamp(16px,5vw,80px);top:clamp(70px,11vh,110px);display:flex;flex-direction:column;gap:10px;align-items:flex-end;width:min(380px,calc(100vw - 32px))}
+.tools>*{pointer-events:auto}
+.panel{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;box-shadow:0 8px 30px rgba(20,40,30,.12);width:100%}
+.panel h2{font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:.1em 0 .2em;line-height:1.35}
+.panel p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+.seg{display:inline-flex;background:var(--card);backdrop-filter:blur(10px);border-radius:999px;padding:4px;box-shadow:0 6px 20px rgba(20,40,30,.12);gap:2px;align-items:center}
+.seg span{font-size:12.5px;color:var(--sub);padding:0 8px 0 10px;font-weight:700}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:1px}
+.legend button{width:100%;display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;border:0;background:transparent;padding:5px 8px;border-radius:8px;cursor:pointer;text-align:left;font-size:13.5px;font-weight:700}
+.legend button:hover,.legend button[aria-pressed=true]{background:rgba(29,36,33,.07)}
+.legend i{width:14px;height:14px;border-radius:4px}
+.legend small{font-family:'Outfit';font-weight:600;color:var(--sub);font-size:12.5px;white-space:nowrap}
+.legend small em{font-style:normal;color:var(--grass)}
+.ok{font-size:12.5px;color:var(--grass);font-weight:700;margin-top:8px}
+#meter{position:absolute;left:50%;top:clamp(64px,10vh,96px);transform:translateX(-50%);display:flex;gap:6px;background:var(--card);backdrop-filter:blur(10px);border-radius:999px;padding:6px 8px;box-shadow:0 6px 24px rgba(20,40,30,.12);opacity:0;transition:opacity .4s}
+body.sc-walk #meter{opacity:1}
+#meter span{white-space:nowrap;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px;background:#eceeec;color:#a7aea9;transition:background .4s,color .4s}
+#wdots{position:absolute;right:clamp(36px,5vw,72px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;pointer-events:auto}
+#wdots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.4);padding:0;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+#wdots button.on{background:var(--grass)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:12px;font-size:14px;line-height:1.6}
+.rows b{font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:99px;text-align:center;align-self:center}
+.rows .off{color:#a7aea9}.rows b.off{background:#eceeec}
+.count{margin-top:12px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.count i{width:10px;height:10px;border-radius:50%;background:#dfe3e0}.count i.on{background:var(--grass)}
+.no{font-family:'Outfit';font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--sub)}
+#clock{position:absolute;left:50%;top:clamp(64px,10vh,96px);transform:translateX(-50%);width:min(620px,calc(100vw - 32px));background:var(--card);backdrop-filter:blur(10px);border-radius:16px;padding:12px 18px 10px;box-shadow:0 6px 24px rgba(20,40,30,.12);opacity:0;transition:opacity .4s;pointer-events:auto}
+body.sc-day #clock{opacity:1}
+#clock .bar{position:relative;height:4px;background:linear-gradient(90deg,#f3d9a2,#cfe3f2 30%,#cfe3f2 55%,#f0b77e 66%,#2b3346 78%,#1b2030);border-radius:2px;margin:24px 4px 8px}
+#clock .bar button{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;background:#aab2ad;cursor:pointer;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+#clock .bar button.on{background:var(--grass);transform:scale(1.3)}
+#clock .bar span{position:absolute;top:-22px;font-family:'Outfit';font-size:11px;color:var(--sub);transform:translateX(-50%)}
+#clock .now{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub)}
+#clock .now b{font-family:'Outfit';font-size:22px;color:var(--ink)}
+.who{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#efe6d6;color:#7a5a2a;margin-bottom:6px}
+.cutp{position:absolute;left:clamp(16px,4vw,56px);right:clamp(56px,6vw,96px);bottom:clamp(14px,3vh,30px);display:grid;grid-template-columns:1.15fr 1fr;gap:6px 36px;align-items:end;background:var(--card);backdrop-filter:blur(10px);border-radius:18px;padding:18px 24px;box-shadow:0 10px 40px rgba(20,40,30,.14);pointer-events:auto}
+.cutp .sl:first-of-type{margin-top:10px}
+.cutp h2{font-weight:900;font-size:clamp(21px,2.6vw,28px);margin:.1em 0 .3em;line-height:1.35}
+.cutp p{font-size:14.5px;color:var(--sub);margin:0 0 6px;line-height:1.8}
+.sl{display:block;margin-top:14px;font-size:13px;font-weight:700}
+.sl output{float:right;font-family:'Outfit';color:var(--grass)}
+.sl input{width:100%;margin-top:6px;accent-color:var(--grass)}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:-2px}
+.cutp .seg{box-shadow:none;background:rgba(29,36,33,.06);margin-top:12px}
+.kpanel{position:absolute;left:clamp(16px,4vw,56px);top:clamp(70px,11vh,110px);max-height:calc(100% - clamp(70px,11vh,110px) - 30px);width:min(430px,calc(100vw - 32px));background:var(--card);backdrop-filter:blur(10px);border-radius:18px;padding:22px 24px;box-shadow:0 10px 40px rgba(20,40,30,.14);pointer-events:auto;overflow:auto}
+.kpanel h2{font-weight:900;font-size:clamp(22px,2.6vw,30px);margin:.1em 0 .3em;line-height:1.35}
+.kpanel p{font-size:14.5px;color:var(--sub);margin:0 0 .6em;line-height:1.85}
+.kpanel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0;font-size:14px;line-height:1.7}
+.kpanel dt{font-weight:700;color:var(--grass);white-space:nowrap}
+.kpanel dd{margin:0;color:var(--sub)}
+.khint{position:absolute;right:clamp(16px,5vw,80px);bottom:clamp(20px,6vh,64px);background:var(--card);border-radius:99px;padding:8px 16px;font-size:13px;color:var(--sub);box-shadow:0 6px 20px rgba(20,40,30,.12)}
+.sec{padding:clamp(80px,11vw,140px) 0}
+.head{margin-bottom:clamp(36px,5vw,60px)}
+.fig{margin:0}
+.fig img{width:100%;border-radius:10px;background:#fff;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.7}
+.fig figcaption b{color:var(--ink);margin-right:.6em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px)}
+.stack{display:grid;gap:clamp(36px,5vw,56px)}
+.conds{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,24px)}
+.cond{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 4px 20px rgba(20,40,30,.05)}
+.cond b{display:block;font-size:16px;margin-bottom:4px}
+.cond p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.8}
+.cond .n{font-family:'Outfit';font-weight:700;color:var(--grass);font-size:13px;letter-spacing:.1em}
+table.req{width:100%;border-collapse:collapse;margin-top:clamp(28px,4vw,40px);font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden}
+table.req th,table.req td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+table.req th{font-size:12px;font-family:'Outfit';letter-spacing:.1em;color:var(--sub);font-weight:600;background:var(--paper2)}
+table.req td.num{font-family:'Outfit';font-weight:600;white-space:nowrap}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px)}
+.mat i{display:block;aspect-ratio:1;border-radius:50%;background-size:180% auto;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 6px 20px rgba(20,40,30,.1)}
+.mat b{display:block;font-size:15.5px;margin-top:12px}
+.mat span{display:block;font-size:13px;color:var(--sub);line-height:1.7}
+.study{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:clamp(20px,4vw,48px);align-items:start;padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line)}
+.study h3{font-weight:900;font-size:clamp(20px,2.3vw,25px);margin:0 0 .4em;line-height:1.4}
+.study p{color:var(--sub);font-size:15px;margin:0}
+.study p+p{margin-top:.6em}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:36px;padding:0 14px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--sub)}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts button .tag{font-size:11px;background:var(--grass);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
+.cmp{position:relative;border-radius:12px;overflow:hidden;background:#fff;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 10px 40px rgba(20,40,30,.08)}
+.cmp img{width:100%;pointer-events:none}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .top img{height:100%;object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.cmp .bar i{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+.cmp .tg{position:absolute;top:10px;font-size:12px;font-weight:700;background:rgba(29,36,33,.75);color:#fff;padding:3px 10px;border-radius:99px}
+.cmp .tg.l{left:10px}.cmp .tg.r{right:10px}
+.finalrow{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px)}
+.ba .y{font-family:'Outfit';font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1;color:var(--grass)}
+.ba .fig img{aspect-ratio:3/2;object-fit:cover}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(28px,4vw,44px)}
+.chg div{background:var(--paper2);padding:18px 20px}
+.chg b{display:block;font-size:15.5px;margin-bottom:4px}
+.chg p{margin:0;font-size:14px;color:var(--sub);line-height:1.75}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(12px,1.8vw,20px)}
+.tile{border:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;cursor:zoom-in;text-align:left;box-shadow:0 4px 20px rgba(20,40,30,.06);transition:transform .3s var(--ease),box-shadow .3s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,40,30,.12)}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:6px}
+.tile span{display:block;padding:8px 14px 12px;font-size:13.5px;font-weight:700;border-top:1px solid var(--line)}
+.tile span small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(14,17,16,.94);display:none;touch-action:none}
+#lb.open{display:block}
+#lb .vp{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#lb img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 70px;text-align:center;color:#e9ece9;font-size:14px;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+#lb .lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+#lb .lbx{right:14px;top:14px}#lb .lbp{left:14px;top:50%;margin-top:-24px}#lb .lbn{right:14px;top:50%;margin-top:-24px}
+#lb .zh{position:absolute;left:50%;top:16px;transform:translateX(-50%);color:rgba(233,236,233,.7);font-size:12.5px}
+.free-in{display:grid;place-items:center;text-align:center;padding:0 24px}
+.free-box{background:var(--card);backdrop-filter:blur(10px);border-radius:22px;padding:clamp(26px,4vw,40px) clamp(24px,5vw,56px);box-shadow:0 14px 50px rgba(20,40,30,.18);max-width:560px;pointer-events:auto}
+.free-box p{color:var(--sub);margin:.4em 0 1.2em;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.big{min-height:54px;padding:0 28px;font-size:16px}
+footer{background:var(--dark);color:#e9ece9;position:relative;z-index:2}
+footer .label{color:#9fd08f}
+footer .btn{background:transparent;color:#e9ece9;border-color:rgba(233,236,233,.3)}
+#walkui{display:none}
+body.walking main,body.walking footer,body.walking #toc,body.walking .back,body.walking #lbls,body.walking #shade,body.walking #phone{display:none!important}
+body.walking #walkui{display:block}
+body.walking #c{touch-action:none;cursor:grab}
+#wexit{position:fixed;left:max(14px,2.4vw);top:max(12px,2vh);z-index:30}
+#whint{position:fixed;left:50%;top:max(16px,3vh);transform:translateX(-50%);background:var(--card);padding:8px 18px;border-radius:99px;font-size:14px;color:var(--sub);z-index:30;white-space:nowrap}
+#wplace{position:fixed;left:max(14px,2.4vw);bottom:max(14px,2.4vh);z-index:30;background:var(--card);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700}
+body.touch #wplace,body.touch #whint{display:none}
+#joy{position:fixed;left:max(22px,5vw);bottom:max(26px,5vh);width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.85);display:none;z-index:31;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.touch #joy{display:block}
+@media(max-width:860px){
+ .qs-cols{grid-template-columns:1fr}
+ .cut-lb{display:none!important}
+ .facts{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}.conds,.grid2,.ba,.study,.finalrow{grid-template-columns:1fr}.chg{grid-template-columns:1fr}.mats{grid-template-columns:repeat(2,1fr)}
+ .tools{left:16px;right:16px;top:auto;bottom:14px;width:auto;align-items:stretch}.panel{padding:12px 14px}.panel p,.panel .ok{display:none}.legend{grid-template-columns:1fr 1fr}.legend button{padding:4px 6px;font-size:12px}.legend small{display:none}
+ .cutp{left:12px;right:12px;bottom:12px;grid-template-columns:1fr;padding:14px 16px;gap:2px}.cutp p.long,.cutp .ct>p{display:none}.cutp h2{font-size:19px}
+ .kpanel{top:auto;bottom:14px;max-height:44vh;padding:16px 18px}
+ .khint{display:none}
+ #toc{display:none}#wdots{right:12px}
+ #meter{top:64px}#meter span{padding:3px 8px;font-size:11.5px}
+ #clock{top:62px;padding:8px 12px}
+ .note{padding:16px 18px}
+ #snd{bottom:auto;top:max(12px,2vh)}
+ table.req th,table.req td{padding:9px 10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="no3d">
+<div id="poster" style="background-image:url(img/c4.webp)"></div>
+<canvas id="c" aria-label="五感の3D模型"></canvas>
+<div id="vig"></div><div id="fade"></div><div id="shade"></div>
+<div id="phone" aria-hidden="true"><i style="top:14%"></i><i style="top:27%"></i><i style="top:40%"></i><i style="top:53%;width:auto;right:40%"></i></div>
+<div id="load"><i id="lbar"></i></div>
+<div id="lbls" aria-hidden="true"></div>
+<a class="back" href="../">← Portfolio</a>
+<nav id="toc" aria-label="目次"></nav>
+<button id="snd" type="button" aria-pressed="false"><b><i></i><i></i><i></i></b><span>音をひらく</span></button>
+<main>
+<!-- ===== 第1幕 背景 ===== -->
+<section id="hero" class="ch" data-scene="hero" data-toc="表紙">
+ <div class="stick hero-in">
+  <div class="hero-scrim"></div>
+  <div class="label">Project 04 / 建築設計</div>
+  <h1 class="hero-title">無駄の余白を、<br>五感で感じる共創空間</h1>
+  <p class="hero-sub">駅前キャンパスの芝の丘に、画面から顔を上げ、手を動かして人と出会う場所をつくる。</p>
+  <p class="hero-what">千葉工業大学 津田沼キャンパスの芝生広場に、学生・地域の人・企業が共にものをつくる施設を設計した。3年次の設計課題を、2026年に設計から作り直したもの。</p>
+  <div class="hint">scroll ／ ↓ キー</div>
+ </div>
+</section>
+
+<section id="summary" class="paper sec" data-scene="none" data-toc="概要">
+ <div class="wrap">
+  <div class="head"><span class="label">Overview</span><h2 class="h">概要</h2></div>
+  <dl class="facts">
+   <div class="w2"><dt>Site</dt><dd>千葉県習志野市津田沼2-17-1<small>千葉工業大学 津田沼キャンパス 芝生広場</small></dd></div>
+   <div><dt>Zoning</dt><dd>第一種住居地域<small>建ぺい率60％・容積率200％</small></dd></div>
+   <div><dt>Floor area</dt><dd>約1,602㎡<small>条件 1,500〜3,000㎡</small></dd></div>
+   <div class="w2"><dt>Program</dt><dd>図書館の分館・工房・産学連携・地域連携・<br>プロジェクトオフィス・コワーキング</dd></div>
+   <div><dt>Scale</dt><dd>地下1階・地上2階<small>＋屋上（芝のリボン）</small></dd></div>
+   <div><dt>Structure</dt><dd>RC造＋鉄骨造<small>リボン・工房・塔はRC、外周の棟は鉄骨</small></dd></div>
+   <div class="w2"><dt>Course</dt><dd>3年次「インテリアデザイン論及び演習」D課題<small>2025年6〜7月・個人課題（最初の敷地調査のみグループ）</small></dd></div>
+   <div class="w2"><dt>Redesign</dt><dd>2026年に設計から作り直し<small>平面・構造・詳細・パース・このページ</small></dd></div>
+  </dl>
+  <nav class="acts" aria-label="このページの流れ">
+   <a href="#site"><span class="act">01 BACKGROUND</span><b>背景</b><span>敷地・課題・問い</span></a>
+   <a href="#concept"><span class="act">02 PROPOSAL</span><b>提案</b><span>コンセプト・形・構成</span></a>
+   <a href="#walk"><span class="act">03 SPACE</span><b>空間</b><span>歩く・1日・工房・断面</span></a>
+   <a href="#struct"><span class="act">04 BASIS</span><b>裏付け</b><span>構造・素材・検討・図面</span></a>
+  </nav>
+ </div>
+</section>
+
+<section id="site" class="ch" data-scene="site" data-toc="敷地">
+ <div class="stick">
+  <div class="note" data-site="0"><span class="label">Site</span><h2>駅から1分の、ただの丘。</h2><p>千葉工業大学の津田沼キャンパスは、JR津田沼駅から歩道橋を渡って1分。1日に約9万人が乗り降りする駅の目の前にある。</p></div>
+  <div class="note" data-site="1"><span class="label">Site</span><h2>線路と駅と、大学の中心のあいだ。</h2><ul><li><b>北</b>：総武線。電車の音と振動が届く。</li><li><b>東</b>：津田沼駅。人はこちらからやって来る。</li><li><b>南</b>：高層の1号館。キャンパスの中心。</li><li><b>西</b>：5号館。大学の図書館がある。</li></ul></div>
+  <div class="note" data-site="2"><span class="label">Site</span><h2>今は、芝の丘が広がるだけ。</h2><p>キャンパスの真ん中の芝生広場は、なだらかな芝の丘が広がっているだけで、座る場所も、何かをする場所もない。</p></div>
+ </div>
+</section>
+
+<section id="brief" class="paper sec" data-scene="none" data-toc="課題">
+ <div class="wrap">
+  <div class="head"><span class="label">Brief</span><h2 class="h">課題：地域に開かれた、共創の場をつくる。</h2>
+   <p class="lead">課題は「五感から考える空間デザイン ―共創が生まれる場所―」。学部や学科、学内と学外を超えて、新しいモノづくりの共創を促す大学の施設を、この芝生広場に計画する。使うのは学生と教員だけではない。地域の人、産学連携で訪れる企業の人も想定する。</p></div>
+  <div class="conds">
+   <div class="cond"><span class="n">01</span><b>図書館の分館</b><p>5号館にある大学の図書館との関係を考え、新しい分館に必要な機能を考える。</p></div>
+   <div class="cond"><span class="n">02</span><b>駅前キャンパスと地域</b><p>駅前という立地を生かし、地域との関係を生む機能と空間を加える。</p></div>
+   <div class="cond"><span class="n">03</span><b>2階建てまで・屋上は使える</b><p>構造は自由。延床面積は1,500〜3,000㎡。</p></div>
+   <div class="cond"><span class="n">04</span><b>いろいろな人の過ごし方</b><p>学生・教員・地域の人・企業の人がどう過ごすかを描く。最も長く滞在する空間は、インテリアまで見せる。</p></div>
+  </div>
+  <table class="req">
+   <thead><tr><th>必要な部屋</th><th>条件</th><th>この案</th></tr></thead>
+   <tbody>
+    <tr><td>受付・事務</td><td class="num">30㎡</td><td class="num">30㎡</td></tr>
+    <tr><td>ラーニングコモンズ（図書館との関係を考える）</td><td class="num">300㎡</td><td class="num">366㎡</td></tr>
+    <tr><td>産学連携・地域連携・共創スペース</td><td class="num">計600〜1,200㎡</td><td class="num">601㎡</td></tr>
+    <tr><td>プロジェクトオフィス（期間貸し）</td><td class="num">30㎡×6・50㎡×2</td><td class="num">302㎡</td></tr>
+    <tr><td>コワーキング（7〜23時）</td><td class="num">60㎡程度</td><td class="num">58㎡</td></tr>
+    <tr><td>延床面積</td><td class="num">1,500〜3,000㎡</td><td class="num">約1,602㎡</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="reading" class="ch" data-scene="reading" data-toc="課題の読み方">
+ <div class="stick">
+  <div class="note" data-rd="0"><span class="label">Reading</span><span class="stepn">01 / 04　図書館の分館</span><h2>調べる本館の隣に、つくるための分館。</h2><p>5号館の隣に段々の塔（ラーニングコモンズ）を置き、5号館側にも入口をあけた。本は「つくるための本」に絞り、木・土・布・金属の見本をさわって確かめる素材ライブラリを置く。</p></div>
+  <div class="note" data-rd="1"><span class="label">Reading</span><span class="stepn">02 / 04　駅前と地域</span><h2>駅に向けて開く。</h2><p>駅側に屋根のある通り土間と、かまどのある土間キッチン（地域の食卓）。芝の大階段が、駅から来た人を屋上へ誘う。</p></div>
+  <div class="note" data-rd="2"><span class="label">Reading</span><span class="stepn">03 / 04　2階建て・屋上</span><h2>屋上を、道にする。</h2><p>2階建てまでという高さの中で、屋上を、入口から2階の畳まで上る一筆書きの芝のリボンにした。</p></div>
+  <div class="note" data-rd="3"><span class="label">Reading</span><span class="stepn">04 / 04　いろいろな人</span><h2>7時から23時まで、使う人が入れ替わる。</h2><p>学生・教員・地域の人・企業の人が、それぞれの時間にそれぞれの場所を使う。その1日は、後の章で描く。</p></div>
+ </div>
+</section>
+
+<section id="q" class="paper sec qsec" data-scene="none" data-toc="問い">
+ <div class="wrap">
+  <span class="label">Question</span>
+  <p class="qs-big rv">休憩のはずの時間まで、<br>画面を見ている。</p>
+  <div class="qs-cols">
+   <p class="rv">休み時間も、ゲームや情報収集で埋まっていく。「何もしない」ことが、いつの間にかできなくなっている。</p>
+   <p class="rv">画面の中で使っているのは、目と指先だけ。見る・聞く・嗅ぐ・触れる・味わう、のうち、ほとんどを閉じたまま過ごしている。</p>
+  </div>
+  <p class="qs-end rv">顔を上げて、五感をひらき直す場所をつくる。</p>
+ </div>
+</section>
+
+<!-- ===== 第2幕 提案 ===== -->
+<section id="concept" class="ch" data-scene="concept" data-toc="コンセプト">
+ <div class="stick">
+  <div class="note" data-step="0"><span class="label">Concept</span><h2>余白と工房が、となり合う。</h2><p>新しいモノづくりの共創は、会議室の中よりも、ぼんやりしている時間と、手を動かしている時間のあいだで起きる。だから、何もしない「余白」と、手仕事の「工房」を隣り合わせにし、そのあいだを行き来する道をつくる。</p></div>
+  <div class="note" data-step="1"><span class="k">余白</span><h2>芝のリボン</h2><p>入口の芝の段々から2階の畳まで、一筆書きで上っていく屋上の道。座る、寝転ぶ、ただ空を見る。何も作らなくていい場所。</p></div>
+  <div class="note" data-step="2"><span class="k">手を動かす</span><h2>リボンの下の、半地下の工房</h2><p>1階の高さで模型を切ると、リボンの下に工房が現れる。木・土・布を扱う手仕事の場。楕円の開口から、光と中庭の気配が落ちてくる。</p></div>
+  <div class="note" data-step="3"><span class="k">共創</span><h2>中庭を囲む、棟の輪</h2><p>2階で切ると見える、ケヤキの中庭を囲む棟の輪。余白と工房を行き来する道そのものが、知らない人と出会う場所になる。</p></div>
+ </div>
+</section>
+
+<section id="form" class="ch" data-scene="form" data-toc="形の成り立ち">
+ <div class="stick">
+  <div class="note" data-fm="0"><span class="label">Form</span><span class="stepn">00　敷地</span><h2>楕円をほどき、屋根を道にし、工房を沈める。</h2><p>芝の丘から、形が決まるまでを手順で見る。</p></div>
+  <div class="note" data-fm="1"><span class="label">Form</span><span class="stepn">01 / 05</span><h2>楕円の輪をほどいて並べる。</h2><p>中庭を囲む楕円の輪を置き、ほどく。駅側（東）から入って、奥（西）へ進むほど静かになる並びにする。</p></div>
+  <div class="note" data-fm="2"><span class="label">Form</span><span class="stepn">02 / 05</span><h2>芝の屋根を、道にする。</h2><p>芝の屋根を一筆書きのリボンにして、入口から西の段々の塔の上（約8.5m）まで上げる。棟の高さも、奥へ行くほど高くなる。</p></div>
+  <div class="note" data-fm="3"><span class="label">Form</span><span class="stepn">03 / 05</span><h2>リボンの下に、工房を沈める。</h2><p>リボンの下を1.8m掘り下げて工房を置く。線路側は土で閉じ、中庭側にだけ開く。</p></div>
+  <div class="note" data-fm="4"><span class="label">Form</span><span class="stepn">04 / 05</span><h2>輪に、3つの門をあける。</h2><p>閉じかけた輪では、中庭へ入るのに細いすき間を抜けるしかなかった。南は産学連携の箱を持ち上げたピロティ、東は屋根のある通り土間、西は共創ひろば。雨の日も、屋根の下を通って中庭へ入れる。</p></div>
+  <div class="note" data-fm="5"><span class="label">Form</span><span class="stepn">05 / 05</span><h2>そして、形になる。</h2><p>白い模型が、素材と家具の入った建物に置き換わる。</p></div>
+ </div>
+</section>
+
+<section id="comp" class="ch" data-scene="comp" data-toc="構成">
+ <div class="stick">
+  <div class="tools">
+   <div class="panel"><span class="label">Program</span><h2>どこに、何があるか。</h2><p>階ごとに模型を切り、用途で色分けした。色を押すと、その部屋が浮かぶ。ドラッグで回せる。</p>
+    <ul class="legend" id="legend"></ul>
+    <div class="ok">必要な部屋の面積はすべて条件を満たす</div></div>
+   <div class="seg" role="group" aria-label="切る階"><span>階</span><button type="button" data-lv="B1" aria-pressed="false">地下1階</button><button type="button" data-lv="1F" aria-pressed="true">1階</button><button type="button" data-lv="2F" aria-pressed="false">2階</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 第3幕 空間 ===== -->
+<section id="walk" class="ch" data-scene="walk" data-toc="動線と体験">
+ <div class="stick">
+  <div id="meter" aria-hidden="true"><span>見る</span><span>聞く</span><span>嗅ぐ</span><span>触れる</span><span>味わう</span></div>
+  <div id="wcards"></div>
+  <nav id="wdots" aria-label="歩く地点"></nav>
+ </div>
+</section>
+
+<section id="day" class="ch" data-scene="day" data-toc="人と時間">
+ <div class="stick">
+  <div id="clock"><div class="now"><span>春分の日</span><b id="ctime">7:00</b><span id="cwho"></span></div><div class="bar" id="cbar"></div></div>
+  <div id="dcards"></div>
+ </div>
+</section>
+
+<section id="koubou" class="ch" data-scene="koubou" data-toc="主要空間：工房">
+ <div class="stick">
+  <div class="kpanel">
+   <span class="label">Main Space</span>
+   <h2>リボンの下の、半地下の工房。</h2>
+   <p>課題の「最も長く滞在する空間」として選んだのは工房。芝のリボンの下を1.8m掘り下げてつくった、木・土・布を扱う手仕事の場所。デジタル加工は学内の既存の工作センターが担うので、ここは手仕事に絞った。</p>
+   <dl>
+    <dt>光</dt><dd>真ん中の楕円の開口（約13×5.6m、上を歩けるガラス）から、ろくろの輪へ光が落ちる。</dd>
+    <dt>高さ</dt><dd>リボンの上り坂がそのまま天井になり、東の5.3mから西の7.4mへ高くなる。</dd>
+    <dt>囲い</dt><dd>線路側は杉板型枠のRCの壁で閉じ、音と振動を受け止める。中庭側は細い黒皮鉄のサッシと大きな引き戸で開く。</dd>
+    <dt>入り方</dt><dd>中庭から段々のくぼみ（杉のデッキ）で下りる。段は客席にもなり、作る人と見る人が同じ段に座る。</dd>
+    <dt>配置</dt><dd>楕円の下に陶芸の輪（ろくろ8台）。手前に木工の作業台とみんなの大テーブル、布と染め。奥に機械室と窯。</dd>
+    <dt>素材</dt><dd>土間コンクリート（木工の場所は木れんが）、杉板型枠の打放し、黒皮鉄。</dd>
+   </dl>
+   <label class="sl">時刻（春分の日）<output id="oKT"></output><input id="sKT" type="range" min="7" max="17" step="0.05" value="11"></label>
+  </div>
+  <div class="khint">ドラッグで見回す</div>
+ </div>
+</section>
+
+<section id="cut" class="ch" data-scene="cut" data-toc="断面と環境">
+ <div class="stick">
+  <div class="cutp">
+   <div class="ct"><span class="label">Section &amp; Environment</span>
+   <h2>光は上から、音は土で受ける。</h2>
+   <p>スクロールで模型を東から切っていく。断面の位置・季節・時刻は、自分でも動かせる。</p>
+   <p class="long">楕円の開口から工房へ光が落ちる。夏は外廊下の庇が高い日差しを遮り、冬は低い日差しが奥まで入る。電車の音と振動は、線路側の擁壁と土の厚みでやわらげる。</p></div>
+   <div class="cc"><div class="seg" role="group" aria-label="季節"><button type="button" data-ss="0" aria-pressed="false">夏至</button><button type="button" data-ss="1" aria-pressed="true">春分・秋分</button><button type="button" data-ss="2" aria-pressed="false">冬至</button></div>
+   <label class="sl">断面の位置<output id="oX"></output><input id="sX" type="range" min="-38" max="40" step="0.1" value="4"></label>
+   <div class="ends"><span>西</span><span>東</span></div>
+   <label class="sl">時刻<output id="oT"></output><input id="sT" type="range" min="6" max="18" step="0.05" value="10"></label>
+   <div class="ends"><span>朝</span><span>夕</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="paper sec" id="secd" data-scene="none">
+ <div class="wrap">
+  <div class="head"><span class="label">Sections</span><h2 class="h">線路から中庭まで、地形ごと切る。</h2><p class="lead">北の線路から、半地下の工房、芝の段々、中庭へ。地面を掘り下げて工房を沈め、その上を芝のリボンが通る。</p></div>
+  <div class="stack">
+   <figure class="fig"><img src="img/sec-a-s.webp" data-full="img/sec-a.webp" alt="断面A 南北" loading="lazy"><figcaption><b>断面A　南北</b>線路 → 工房 → 段々 → 中庭 → 南の棟</figcaption></figure>
+   <div class="grid2">
+    <figure class="fig"><img src="img/sec-p-s.webp" data-full="img/sec-p.webp" alt="断面パース 工房" loading="lazy"><figcaption><b>断面パース</b>楕円の開口の下の工房と、中庭</figcaption></figure>
+    <figure class="fig"><img src="img/env-s.webp" data-full="img/env.webp" alt="環境断面" loading="lazy"><figcaption><b>環境断面</b>光・風・音・匂いの通り道</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 第4幕 裏付け ===== -->
+<section id="struct" class="ch" data-scene="struct" data-toc="構造">
+ <div class="stick">
+  <div class="note" data-st="0"><span class="label">Structure</span><h2>芝の帯はRC、棟は白い鉄骨。</h2><p>仕上げと家具を外して、骨組みだけを見る。</p></div>
+  <div class="note" data-st="1"><span class="label">Structure</span><h2>リボンを持ち上げる。</h2><p>芝のリボンは厚さ300mmのRCの床に、400mmの土と芝をのせる。工房の上では、線路側のRCの擁壁と、中庭側の柱（直径500mm、約8mおき）の梁で受ける。外周の棟は白い鉄骨（柱□150）。</p><p style="font-size:13px">寸法は経験則による想定で、構造計算はしていない。</p></div>
+ </div>
+</section>
+
+<section class="paper sec" id="mat" data-scene="none" data-toc="素材">
+ <div class="wrap">
+  <div class="head"><span class="label">Materials</span><h2 class="h">画面のツルツルに、手ざわりで答える。</h2><p class="lead">画面の中のツルツルした世界に対して、手ざわり・匂い・音・温度の違う素材を、場所ごとに選んだ。</p></div>
+  <div class="mats">
+   <div class="mat"><i style="background-image:url(3d/tex/leafy_grass.jpg)"></i><b>芝</b><span>芝のリボン・入口の段々。素足で歩く。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/japanese_cedar_planks.jpg)"></i><b>杉</b><span>段々のくぼみのデッキ・外廊下・格子。木の匂い。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/rc_concrete.jpg)"></i><b>杉板型枠の打放し</b><span>工房の線路側の壁。杉の木目が写る。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/pebble_embedded_concrete.jpg)"></i><b>洗い出し</b><span>土間キッチン・中庭の道。小石の凹凸。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/white_plaster_rough_01.jpg)"></i><b>漆喰</b><span>土間キッチンの壁。かまどの熱と匂い。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/gravel.jpg)"></i><b>砂利</b><span>ケヤキの根元・リボンの縁。踏む音で歩みが遅くなる。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/black_painted_planks.jpg)"></i><b>焼杉</b><span>受付・土間キッチンの棟の外壁。</span></div>
+   <div class="mat"><i style="background-image:url(3d/tex/oak_wood_planks.jpg)"></i><b>オーク</b><span>段々の塔（図書館の分館）の床。</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="proc" class="paper sec" data-scene="none" data-toc="検討">
+ <div class="wrap">
+  <div class="head"><span class="label">Design Study</span><h2 class="h">案を並べて、同じ場所から比べる。</h2><p class="lead">つまみを左右に動かすと、検討前の形と検討案が入れ替わる。上の案を押すと、比べる相手が変わる。</p></div>
+  <div class="study" data-study="gate">
+   <div><h3>中庭への入り口 ― 3つの門</h3><p>楕円の輪がほぼ閉じていて、外から中庭へは1〜1.8mのすき間を抜けるしかなかった。南・東・西に屋根のある門をあけ、雨の日も中庭へ入れるようにした。</p><div class="opts"></div></div>
+   <div class="cmp"></div>
+  </div>
+  <div class="study" data-study="roof">
+   <div><h3>コワーキングの屋根 ― 波</h3><p>コワーキングの屋根を4案で比べ、隣の芝のリボンや段々のうねりと呼応する、ゆるく2回うねる屋根を選んだ。同じ曲げの集成材をくり返して使える。</p><div class="opts"></div></div>
+   <div class="cmp"></div>
+  </div>
+  <div class="study" data-study="sw">
+   <div><h3>南西の前庭 ― 奥へ誘う道</h3><p>芝の丘・雑木の林・マルシェの庭の3案は、どれも人をそこで立ち止まらせてしまった。</p><p>ここは建物の奥へ誘う場所だと考え直し、ケヤキへの視線に沿って細くなる道と、友達を待つ小さな段に決めた。</p><div class="opts"></div></div>
+   <div><div class="cmp"></div>
+    <div class="finalrow"><figure class="fig"><img src="img/sw-plan.webp" alt="南西の前庭 決めた形の平面" loading="lazy"><figcaption><b>決めた形</b>南の歩道からケヤキへ細くなる道</figcaption></figure><figure class="fig"><img src="img/sw-final.webp" alt="南西の前庭 決めた形" loading="lazy"><figcaption><b>南の上から</b>待ち合わせの段と株立ちの木</figcaption></figure></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="paper2 sec" id="ba" data-scene="none" data-toc="Before / After">
+ <div class="wrap">
+  <div class="head"><span class="label">Before / After</span><h2 class="h">骨格は残し、中身から作り直した。</h2><p class="lead">楕円・斜めの芝屋根・中庭の木という最初の骨格はそのままに、入り方、作る場、余白の居場所を設計し直した。</p></div>
+  <div class="ba">
+   <figure class="fig"><div class="y">2025</div><img src="img/old-main-s.webp" data-full="img/old-main.webp" alt="2025年の課題の提出案" loading="lazy"><figcaption><b>課題の提出案</b>楕円の輪と斜めの芝屋根</figcaption></figure>
+   <figure class="fig"><div class="y">2026</div><img src="img/new-main-s.webp" data-full="img/new-main.webp" alt="2026年の再設計案 鳥瞰" loading="lazy"><figcaption><b>再設計</b>3つの門・半地下の工房・芝のリボン</figcaption></figure>
+  </div>
+  <div class="chg">
+   <div><b>入り方</b><p>閉じた輪に、屋根のある3つの門。外から中庭のケヤキが見える。</p></div>
+   <div><b>作る場</b><p>工房を手仕事に絞り、半地下へ。楕円の開口から光と気配が落ちる。</p></div>
+   <div><b>余白</b><p>斜めの芝屋根を、2階の畳まで上っていく一筆書きのリボンに。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="paper sec" id="drawings" data-scene="none" data-toc="図面">
+ <div class="wrap">
+  <div class="head"><span class="label">Drawings</span><h2 class="h">図面</h2><p class="lead">押すと大きく開く。ホイールやピンチで拡大、ドラッグで移動。</p></div>
+  <div class="tiles" id="tiles"></div>
+ </div>
+</section>
+
+<section id="free" class="ch" data-scene="free" data-toc="自由に歩く">
+ <div class="stick free-in">
+  <div class="free-box">
+   <span class="label">Walk</span>
+   <h2 class="h" style="margin-bottom:.2em">自分の足で、歩いてみる。</h2>
+   <p>駅前の広場から、好きな順に。中庭、工房、リボンの上、畳まで。</p>
+   <button class="btn main big" type="button" id="freebtn">3Dで自由に歩く</button>
+   <p style="font-size:13px;margin:1em 0 0">パソコン：ドラッグで見回す・WASD／矢印キーで歩く（Shiftで走る）<br>スマホ：左下のスティックで歩く・画面をなぞって見回す</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap sec" style="padding-bottom:60px">
+  <span class="label">Project 04</span>
+  <h2 class="h" style="color:#fff">無駄の余白を、五感で感じる共創空間</h2>
+  <p style="color:rgba(233,236,233,.7);max-width:60ch">千葉工業大学 津田沼キャンパス 芝生広場／3年次 インテリアデザイン論及び演習 D課題（2025）→ 2026年 再設計／ArchiCAD・Rhino・Blender・Three.js</p>
+  <a class="btn" href="../" style="margin-top:20px">← ポートフォリオへ戻る</a>
+ </div>
+</footer>
+
+<div id="walkui">
+ <button id="wexit" class="btn main" type="button">← ページに戻る</button>
+ <div id="whint">ドラッグで見回す ／ WASD・矢印キーで歩く（Shiftで走る）</div>
+ <div id="wplace"></div>
+ <div id="joy" aria-hidden="true"><i></i></div>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="図面を拡大"><div class="vp"><img alt=""></div><div class="zh">ホイール・ピンチで拡大 ／ ドラッグで移動 ／ Escで閉じる</div><div class="cap"></div><button class="lbb lbx" type="button" aria-label="閉じる">×</button><button class="lbb lbp" type="button" aria-label="前へ">‹</button><button class="lbb lbn" type="button" aria-label="次へ">›</button></div>
+
+<script>
+// ===== 紙の章：目次・図面・比べるスライダー =====
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.3});$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*0.12+'s';io.observe(e)});
+const toc=$('#toc');const GAPS=['concept','walk','struct'];
+$$('[data-toc]').forEach(s=>{if(GAPS.includes(s.id)){const g=document.createElement('div');g.className='gap';toc.append(g)}const a=document.createElement('a');a.href='#'+s.id;a.dataset.c=s.id;a.innerHTML=`<span>${s.dataset.toc}</span><i></i>`;toc.append(a)});
+const DRAW=[['site','配置図','周辺と3つの門'],['axo','分解アクソメ','芝のリボンを持ち上げる'],['plan-b1','平面図 B1','半地下の工房'],['plan-1f','平面図 1F','中庭と棟の輪'],['plan-2f','平面図 2F','余白の畳'],['plan-r','屋根伏図','芝のリボン'],
+ ['sec-a','断面図A','南北'],['sec-b','断面図B','東西'],['sec-p','断面パース','工房と中庭'],['elev','立面図','4面'],['area','面積表','延床 約1,602㎡'],['seq','シークエンス','9地点で感覚がひらく'],['mat','素材計画','素材で五感をひらく'],
+ ['ws-cut','工房','切断パース'],['tw-2f','段々の塔','2階の畳'],['oval','楕円開口','詳細'],['kana','矩計断面','工房とリボン'],['env','環境断面','光・風・音・匂い'],['struct','構造断面','工房とリボン']];
+const tiles=$('#tiles');
+DRAW.forEach(([k,t,s])=>{const b=document.createElement('button');b.className='tile';b.type='button';b.innerHTML=`<img src="img/${k}-s.webp" alt="${t}" loading="lazy"><span>${t}<small>${s}</small></span>`;b.dataset.full=`img/${k}.webp`;b.dataset.cap=`${t}　${s}`;tiles.append(b)});
+const lb=$('#lb'),vp=lb.querySelector('.vp'),li=lb.querySelector('img'),cap=lb.querySelector('.cap');let list=[],idx=0,z={s:1,x:0,y:0};
+const apply=()=>{li.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`};
+function fit(){const W=vp.clientWidth,H=vp.clientHeight,w=li.naturalWidth||1,h=li.naturalHeight||1;const s=Math.min(W*.94/w,(H-70)*.94/h);z={s,x:(W-w*s)/2,y:(H-60-h*s)/2+10,min:s};apply()}
+function open(l,i){list=l;idx=i;lb.classList.add('open');document.body.style.overflow='hidden';show()}
+function show(){const it=list[idx];li.onload=fit;li.src=it.src;li.alt=it.cap;cap.textContent=it.cap;if(li.complete)fit();lb.querySelector('.lbp').style.display=lb.querySelector('.lbn').style.display=list.length>1?'':'none'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.querySelector('.lbx').onclick=close;lb.querySelector('.lbp').onclick=()=>{idx=(idx-1+list.length)%list.length;show()};lb.querySelector('.lbn').onclick=()=>{idx=(idx+1)%list.length;show()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.lbp').click();if(e.key==='ArrowRight')lb.querySelector('.lbn').click()});
+function zoomAt(cx,cy,f){const ns=Math.max(z.min*.8,Math.min(z.min*8,z.s*f));const k=ns/z.s;z.x=cx-(cx-z.x)*k;z.y=cy-(cy-z.y)*k;z.s=ns;apply()}
+vp.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+const pts=new Map();let pinch=null;
+vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+vp.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===2&&pinch){p.x=e.clientX;p.y=e.clientY;const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pinch.d);pinch.d=d;return}z.x+=e.clientX-p.x;z.y+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;apply()});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+vp.addEventListener('dblclick',e=>zoomAt(e.clientX,e.clientY,2));
+addEventListener('resize',()=>{if(lb.classList.contains('open'))fit()});
+const tl=$$('.tile').map(b=>({src:b.dataset.full,cap:b.dataset.cap}));
+$$('.tile').forEach((b,i)=>b.onclick=()=>open(tl,i));
+$$('.fig img').forEach(im=>im.onclick=()=>open([{src:im.dataset.full||im.src,cap:im.closest('figure').querySelector('figcaption')?.textContent||im.alt}],0));
+const ST={gate:{base:['st-gate-0','検討前：輪がほぼ閉じている'],opts:[['st-gate-a','A ピロティの門'],['st-gate-b','B 橋の下の路地'],['st-gate-c','C 通り土間の門'],['st-gate-ac','A＋C 3つの門',1]],def:3},
+ roof:{base:['st-roof-0','検討前：片流れ'],opts:[['st-roof-1','A 翼'],['st-roof-2','B 波',1],['st-roof-3','C バタフライ']],def:1},
+ sw:{base:['st-sw-0','検討前：芝だけ'],opts:[['st-sw-1','A 芝の丘'],['st-sw-2','B 雑木の林'],['st-sw-3','C マルシェの庭']],def:0}};
+$$('.study').forEach(sd=>{const d=ST[sd.dataset.study],box=sd.querySelector('.cmp'),ob=sd.querySelector('.opts');
+ box.innerHTML=`<img src="img/${d.base[0]}.webp" alt="${d.base[1]}"><div class="top"><img alt=""></div><div class="bar"><i>⇔</i></div><span class="tg l">${d.base[1]}</span><span class="tg r"></span>`;
+ const top=box.querySelector('.top img'),tr=box.querySelector('.tg.r');
+ const pick=i=>{const o=d.opts[i];top.src=`img/${o[0]}.webp`;top.alt=o[1];tr.textContent=o[1]+(o[2]?'（採用）':'');[...ob.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+ d.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=o[1]+(o[2]?'<span class="tag">採用</span>':'');b.onclick=()=>pick(i);ob.append(b)});pick(d.def);
+ const set=x=>{const r=box.getBoundingClientRect();box.style.setProperty('--x',Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'%')};
+ let dn=false;box.addEventListener('pointerdown',e=>{dn=true;box.setPointerCapture(e.pointerId);set(e.clientX)});box.addEventListener('pointermove',e=>{if(dn)set(e.clientX)});
+ box.addEventListener('pointerup',()=>dn=false);box.addEventListener('pointercancel',()=>dn=false);
+ box.tabIndex=0;box.setAttribute('role','slider');box.setAttribute('aria-label','検討前の形と検討案を比べる');
+ box.addEventListener('keydown',e=>{const cur=parseFloat(box.style.getPropertyValue('--x'))||50;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();box.style.setProperty('--x',Math.max(0,Math.min(100,cur+(e.key==='ArrowLeft'?-5:5)))+'%')}})});
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"./3d/lib/three.module.min.js","three/examples/jsm/":"./3d/lib/addons/","postprocessing":"./3d/lib/postprocessing-stub.js"}}</script>
+<script type="module" src="gokan.js"></script>
+</body>
+</html>
