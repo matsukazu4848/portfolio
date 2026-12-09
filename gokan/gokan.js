@@ -37,7 +37,7 @@ const VIAS=[[{x:54,y:9,z:9}],[],[{x:12,z:3.6,h:0},{x:11.8,z:6.4,h:0},{x:14.6,z:6
 // 人と時間（7時〜23時、春分の日）
 const DAY=[
  {h:7,who:'地域の人',t:'コワーキングが開く',p:'出勤前に、縁側の席でメールを片付ける。7時から23時まで、登録すれば誰でも使える。',view:{at:{x:-1,z:-0.5,h:0},look:[1,-0.18],r:0.56,mm:28},snd:[.3,.2,.2,.5,0,0]},
- {h:10,who:'学生',t:'授業の空き時間',p:'芝のリボンで寝転ぶ。足元の楕円のガラス越しに、工房でろくろを回す人が見える。',stop:7,snd:[.1,0,.8,.4,0,.2]},
+ {h:10,who:'学生',t:'授業の空き時間',p:'芝のリボンで寝転ぶ。足元の楕円のガラス越しに、工房の大テーブルを囲む人が見える。',stop:7,snd:[.1,0,.8,.4,0,.2]},
  {h:13,who:'企業の人',t:'打ち合わせのあとで',p:'2階の会議室で打ち合わせ。そのまま工房へ下りて、学生と試作品を囲む。',stop:5,snd:[.04,0,0,.1,0,1]},
  {h:15,who:'地域の人',t:'かまどを囲む',p:'土間キッチンで、地域の人がかまどを囲んで料理する。通り土間を抜ける学生が、匂いにつられて立ち寄る。',stop:3,snd:[.2,0,.1,.2,.9,0]},
  {h:17,who:'教員',t:'夕方の相談',p:'段々の塔（図書館の分館）の閲覧席で、学生の相談にのる。つくるための本と素材の見本が手の届くところにある。',view:{at:{x:-21,z:-4.4,h:0},look:[-1,0.12],r:0.55,mm:28},snd:[.05,0,.1,.1,0,0]},
@@ -103,7 +103,7 @@ addEventListener('resize',resize);
 const CLIP=new THREE.Plane(V(0,-1,0),1e4);const U={poche:{value:0}};const clipS={type:'none',c:1e4};
 const TL=new THREE.TextureLoader();const TEX={};let texDone=0;const TEXN=['leafy_grass','japanese_cedar_planks','rc_concrete','pebble_embedded_concrete','gravelly_sand','gravel','oak_wood_planks','oak_veneer_01','white_plaster_rough_01','black_painted_planks','concrete_floor_02','asphalt_02','plywood','concrete_pavement'];
 for(const n of TEXN){const t=TL.load(`3d/tex/${n}.jpg`,()=>{texDone++;dirty=8});t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;TEX[n]=t}
-const MAT={'24':['leafy_grass',2.0,'#d6e6c4'],'27':['leafy_grass',2.0,'#d6e6c4'],'26':['leafy_grass',2.0,'#e2ebd2'],'29h':['leafy_grass',2.0,'#d6e6c4'],
+const MAT={'24':['leafy_grass',2.0,'#d6e6c4'],'24b':['leafy_grass',2.0,'#d6e6c4'],'27':['leafy_grass',2.0,'#d6e6c4'],'26':['leafy_grass',2.0,'#e2ebd2'],'29h':['leafy_grass',2.0,'#d6e6c4'],
  '53':['japanese_cedar_planks',1.13,'#fff'],'53c':['japanese_cedar_planks',1.13,'#fff'],'53d':['japanese_cedar_planks',1.13,'#f3e4d6'],'89':['japanese_cedar_planks',1.13,'#fff'],
  '69':['rc_concrete',1.8,'#f4f3f0'],'30':['rc_concrete',1.8,'#f4f3f0'],'31':['rc_concrete',1.8,'#f4f3f0'],'33':['rc_concrete',1.8,'#f4f3f0'],
  '74':['pebble_embedded_concrete',2.6,'#f2efe9'],'29':['gravelly_sand',2.48,'#f4eee4'],'29b':['gravel',2.0,'#fff'],
@@ -127,7 +127,7 @@ function patch(m,tex,scale,solid,clip=true){
 const WARM=new THREE.Color('#dcd8cf');const GLASSM=[],LAMPM=[];
 function tune(m,name){
  const k=name.split('_')[0];m.side=THREE.DoubleSide;m.roughness=0.85;m.metalness=0;let tex=null,sc=1;
- const t=MAT[k];if(t){tex=TEX[t[0]];sc=t[1];m.color.set(t[2]);if(k==='24'||k==='29h'||k==='26'||k==='27')m.roughness=0.95}
+ const t=MAT[k];if(t){tex=TEX[t[0]];sc=t[1];m.color.set(t[2]);if(k==='24'||k==='24b'||k==='29h'||k==='26'||k==='27')m.roughness=0.95}
  const glass=/ガラス/.test(name)&&k!=='66b';
  if(glass){m.transparent=true;m.opacity=k==='22'?0.3:0.2;m.color.set(k==='22'?'#a5c5cc':'#c6dde3');m.roughness=0.04;m.metalness=0;m.depthWrite=false;m.envMapIntensity=1.4;m.emissive=new THREE.Color('#ffc477');m.emissiveIntensity=0;m.userData.op=m.opacity;GLASSM.push(m)}
  else if(k==='66b'){m.transparent=true;m.opacity=0.72;m.roughness=0.35;m.emissive=new THREE.Color('#ffd08a');m.emissiveIntensity=0;m.userData.op=0.72;GLASSM.push(m)}
@@ -138,7 +138,7 @@ function tune(m,name){
  else if(k==='70'){m.color.set('#b9b8b2');m.roughness=0.9}
  else if(/^(40|41|42)$/.test(k)){m.roughness=1;m.color.lerp(new THREE.Color('#d8dfe4'),0.55)}
  patch(m,tex,sc,glass||k==='66b'||/^(26|44|43|27|29|29b|29c|29d)$/.test(k)?0:/^(40|41|42)$/.test(k)?2:1)}
-const SMOOTH=/^(24|29h|88b|88c|53c|53d|71|72|72b)_/;
+const SMOOTH=/^(24|24b|29h|88b|88c|53c|53d|71|72|72b)_/;
 const NOCOLL=/^(70|72|72b|61|67|56|57|58)_/;
 const SITEK=new Set(['26','40','41','42','43','44']);
 const STRUCTK=new Set(['23','24','30','31','33','51b','69','73','26','40','41','42','43','44']);
@@ -176,17 +176,24 @@ function buildPlinth(){
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGW;uniform vec4 gC;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nfloat gd=length(vGW.xz-gC.xy);if(gd>gC.z)discard;gl_FragColor.a*=1.0-smoothstep(gC.z*0.6,gC.z,gd);')};
  for(const {o,k} of MESH){if(k!=='40'&&k!=='42')continue;const gg=new THREE.Mesh(o.geometry,gm);o.updateMatrixWorld();gg.applyMatrix4(o.matrixWorld);gg.userData.k=k;ghost.add(gg)}}
 const GHOSTC={value:new THREE.Vector4(-55,5,40,0)};
+const roadG=new THREE.Group();roadG.visible=false;scene.add(roadG);
+function buildRoads(){const rm=new THREE.MeshBasicMaterial({color:'#e4e1da',transparent:true,depthWrite:true,side:THREE.DoubleSide,fog:false});
+ rm.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRW;').replace('#include <project_vertex>','#include <project_vertex>\nvRW=(modelMatrix*vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vRW;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nfloat rd=length((vRW.xz-vec2(-3.0,-4.0))*vec2(1.0,1.25));if(rd>92.0)discard;gl_FragColor.a*=1.0-smoothstep(58.0,92.0,rd);')};
+ rm.clippingPlanes=[CLIP];for(const {o,k} of MESH){if(k!=='43')continue;const g=new THREE.Mesh(o.geometry,rm);o.updateMatrixWorld();g.applyMatrix4(o.matrixWorld);g.position.y-=0.02;g.receiveShadow=false;roadG.add(g)}}
 function inSite(x,z){const L=SITELOOP;if(!L)return true;let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if(((a.z>z)!==(b.z>z))&&(x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x))c=!c}return c}
 const vmEl=document.getElementById('vmode');
 function setVmode(m){vmode=m;try{localStorage.setItem('gokan-show',m)}catch(e){}if(vmEl)vmEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vm===m)));stageKey='';visMode='';earthX=null;dirty=8}
 if(vmEl){vmEl.querySelectorAll('button').forEach(b=>{b.onclick=()=>setVmode(b.dataset.vm);b.setAttribute('aria-pressed',String(b.dataset.vm===vmode))})}
 let stage='',stageKey='';
 const CTXK=new Set(['40','41','42','43','44','27']);
-function stageVis(k){if(stage==='dio'){if(CTXK.has(k))return false;if(k==='26'||k==='29h')return vmode==='plinth'}return true}
+const DRAWBG=new THREE.Color().setRGB(2.4,2.4,2.4);   // 白い紙に見えるように（トーンマップで灰色にならない明るさ）
+const DRAWHIDE=new Set(['40','41','42','43','44','27','26','29h']);
+function stageVis(k){if(stage==='draw')return !DRAWHIDE.has(k);if(stage==='dio'){if(CTXK.has(k))return false;if(k==='26'||k==='29h')return vmode==='plinth'}return true}
 function setStage(st,sc){const key=st+vmode+sc;if(key===stageKey)return;stageKey=key;stage=st;
- const dio=st==='dio';plinth.visible=dio&&vmode==='plinth';catcher.visible=dio;catcher.position.y=vmode==='plinth'?PL_BOT-0.3:-2.45;
- ghost.visible=dio&&(sc==='reading'||sc==='cut');ghost.children.forEach(g=>g.visible=sc==='reading'?g.userData.k==='40':g.userData.k==='42');GHOSTC.value.set(...(sc==='reading'?[T5.x,T5.z,38]:[0,-47,90]),0);sky.visible=!dio;scene.background=dio?PAPERBG:null;
- body.classList.toggle('dio',dio);visMode='';earthX=null;dirty=8}
+ const draw=st==='draw';const dio=st==='dio';plinth.visible=dio&&vmode==='plinth';catcher.visible=dio||draw;catcher.position.y=draw?-1.86:(vmode==='plinth'?PL_BOT-0.3:-2.45);roadG.visible=draw;earthMat.color.set(draw?'#d9d0c1':'#7a6a58');
+ ghost.visible=dio&&(sc==='reading'||sc==='cut');ghost.children.forEach(g=>g.visible=sc==='reading'?g.userData.k==='40':g.userData.k==='42');GHOSTC.value.set(...(sc==='reading'?[T5.x,T5.z,38]:[0,-47,90]),0);sky.visible=!(dio||draw);scene.background=draw?DRAWBG:(dio?PAPERBG:null);
+ body.classList.toggle('dio',dio||draw);body.classList.toggle('draw',draw);visMode='';earthX=null;dirty=8}
 
 // ===== 読み込み =====
 let collider=null,ready=false;const glassRanges=[];const MESH=[];const L40=[];let rooms=[];
@@ -203,7 +210,7 @@ new GLTFLoader().load('3d/gokan.glb',async g=>{
  const merged=mergeGeometries(geos,false);merged.boundsTree=new MeshBVH(merged,{indirect:true});
  collider=new THREE.Mesh(merged,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));collider.visible=false;scene.add(collider);
  await roomsP;
- buildRoute();buildPlinth();buildCloud();findOval();buildHill();buildMassing();buildOverlay();buildSiteLabels();buildLabels();resize();body.classList.add('ready');ready=true;dirty=10;
+ buildRoute();buildPlinth();buildCloud();buildRoads();splitRibbon();buildCuts();findOval();buildHill();buildMassing();buildOverlay();buildSiteLabels();buildLabels();resize();body.classList.add('ready');ready=true;dirty=10;
 },e=>{if(e.total)$('lbar').style.width=(e.loaded/e.total*100).toFixed(0)+'%'},err=>{console.error(err);$('lbar').style.background='#b44'});
 
 // ===== 当たり判定 =====
@@ -291,7 +298,7 @@ function stepMass(t,a){let ch=0;for(const k in fm){if(t[k]==null)continue;const 
   else if(b.kind==='gate'){const s=fm.blk*fm.gate;b.m.visible=s>0.02;b.m.scale.y=Math.max(0.001,s)}
   else{const hh=mix(b.h,Math.min(4,b.h),fm.uni);const s=fm.blk*hh/b.h;b.m.visible=fm.blk>0.02;b.m.scale.y=Math.max(0.001,s);b.m.position.y=b.y0*s}}
  for(const g of gateArrows){g.visible=fm.arr>0.05;g.scale.setScalar(Math.max(0.001,fm.arr));g.position.y=1.6+Math.sin(tnow*3)*0.25*fm.arr}
- for(const x of MESH){if(x.k==='24'||x.k==='73'){x.o.visible=fm.rib>0.02;x.o.scale.y=Math.max(0.001,fm.rib)}}
+ for(const x of MESH){if(x.k==='24'||x.k==='24b'||x.k==='73'){x.o.visible=fm.rib>0.02;x.o.scale.y=Math.max(0.001,fm.rib)}}
  return ch>1e-4||fm.arr>0.05}
 
 // ===== 用途の色（構成） =====
@@ -368,15 +375,16 @@ const earthMat=new THREE.MeshBasicMaterial({color:'#7a6a58',side:THREE.DoubleSid
 const earth=new THREE.Mesh(new THREE.BufferGeometry(),earthMat);earth.visible=false;earth.frustumCulled=false;scene.add(earth);
 const earthFloor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),earthMat);earthFloor.rotation.x=-Math.PI/2;earthFloor.visible=false;scene.add(earthFloor);
 let earthX=null;
-function buildEarth(x){earthX=x;const pos=[];const Z0=-90,Z1=90,DZ=0.5,dio=stage==='dio',BOT=dio?PL_BOT:-14,xx=x-0.03;let prev=null;
- for(let z=Z0;z<=Z1;z+=DZ){const h=hit(V(x-0.05,-14,z),UP,40);let top=h?Math.min(h.point.y,3):-0.2;if(dio&&!inSite(x-0.05,z))top=BOT;
-  if(prev){pos.push(xx,BOT,prev[0], xx,prev[1],prev[0], xx,BOT,z, xx,prev[1],prev[0], xx,top,z, xx,BOT,z)}prev=[z,top]}
+function buildEarth(x,t='sec'){earthX=x;const pos=[];const Z0=-90,Z1=90,DZ=0.5,dio=stage==='dio'||stage==='draw',BOT=dio?PL_BOT:-14;let prev=null;
+ const zc=t==='secz',sg=t==='secw'?1:-1,xx=x+sg*0.03,xs=x+sg*0.05;   // 残す側へ少し入れた所で土の高さを取る
+ for(let z=Z0;z<=Z1;z+=DZ){const q=zc?[z,x+sg*0.05]:[xs,z];const h=hit(V(q[0],-14,q[1]),UP,40);let top=h?Math.min(h.point.y,3):-0.2;if(dio&&!inSite(q[0],q[1]))top=BOT;
+  if(prev){if(zc)pos.push(prev[0],BOT,xx, prev[0],prev[1],xx, z,BOT,xx, prev[0],prev[1],xx, z,top,xx, z,BOT,xx);else pos.push(xx,BOT,prev[0], xx,prev[1],prev[0], xx,BOT,z, xx,prev[1],prev[0], xx,top,z, xx,BOT,z)}prev=[z,top]}
  earth.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));earth.geometry=g;
  earthFloor.position.set(x+60,BOT,0);earthFloor.scale.set(120,400,1)}
-function earthStep(){const on=clipS.type==='sec'&&!free&&!(stage==='dio'&&vmode==='float');earth.visible=on;earthFloor.visible=on&&stage!=='dio';if(on&&collider&&(earthX===null||Math.abs(clipS.c-earthX)>0.25))buildEarth(clipS.c)}
+function earthStep(){const t=clipS.type;const on=(t==='sec'||t==='secw'||t==='secz')&&!free&&!(stage==='dio'&&vmode==='float');earth.visible=on;earthFloor.visible=on&&stage!=='dio'&&stage!=='draw';if(on&&collider&&(earthX===null||Math.abs(clipS.c-earthX)>0.25))buildEarth(clipS.c,t)}
 function stepClip(tc,a){const [type,val]=tc;
- if(type!==clipS.type){clipS.type=type;if(type==='plan'){CLIP.normal.set(0,-1,0);clipS.c=40}else if(type==='sec'){CLIP.normal.set(-1,0,0);clipS.c=val+60}else{CLIP.normal.set(0,-1,0);clipS.c=1e4}}
- const prev=clipS.c;clipS.c=type==='none'?1e4:clipS.c+(val-clipS.c)*a;CLIP.constant=clipS.c;U.poche.value=type==='none'?0:1;return Math.abs(prev-clipS.c)>0.01}
+ if(type!==clipS.type){clipS.type=type;earthX=null;if(type==='plan'){CLIP.normal.set(0,-1,0);clipS.c=40}else if(type==='sec'){CLIP.normal.set(-1,0,0);clipS.c=val+60}else if(type==='secw'){CLIP.normal.set(1,0,0);clipS.c=val-60}else if(type==='secz'){CLIP.normal.set(0,0,-1);clipS.c=val+60}else{CLIP.normal.set(0,-1,0);clipS.c=1e4}}
+ const prev=clipS.c;clipS.c=type==='none'?1e4:clipS.c+(val-clipS.c)*a;CLIP.constant=type==='secw'?-clipS.c:clipS.c;U.poche.value=type==='none'?0:1;return Math.abs(prev-clipS.c)>0.01}
 
 // ===== 楕円の開口からの光の束 =====
 const beamMat=new THREE.MeshBasicMaterial({color:'#ffe2a6',transparent:true,opacity:0.2,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});beamMat.clippingPlanes=[CLIP];
@@ -396,10 +404,11 @@ function beamStep(on){if(!OVAL){beam.visible=false;return}const s=SUN;const okSu
 // ===== 見え方：全部・敷地だけ・白い模型・骨組み =====
 let visMode='';
 function setVis(mode){if(mode===visMode)return;visMode=mode;
- for(const {o,k} of MESH){let v=true;if(mode==='empty')v=SITEK.has(k);else if(mode==='mass')v=SITEK.has(k)||((k==='24'||k==='73')&&fm.rib>0.02);else if(mode==='struct')v=STRUCTK.has(k);o.visible=v&&stageVis(k);
-  if(k==='24'||k==='73'){if(mode!=='mass')o.scale.y=1;o.position.y=0}}
+ for(const {o,k} of MESH){let v=true;if(mode==='empty')v=SITEK.has(k);else if(mode==='mass')v=SITEK.has(k)||((k==='24'||k==='24b'||k==='73')&&fm.rib>0.02);else if(mode==='struct')v=STRUCTK.has(k);else if(mode==='drawcut')v=!(k==='71'||k==='72'||k==='72b');o.visible=v&&stageVis(k);
+  if(k==='24'||k==='24b'||k==='73'){if(mode!=='mass')o.scale.y=1;o.position.y=0}}
  MG.visible=mode==='mass';dirty=6}
-let liftCur=0;function stepLift(t,a){liftCur+=(t-liftCur)*a;for(const {o,k} of MESH){if(k==='24'||k==='73')o.position.y=visMode==='struct'?liftCur*14:0}}
+let liftCur=0;function stepLift(t,a){liftCur+=(t-liftCur)*a;for(const {o,k} of MESH){if(k==='24'||k==='24b'||k==='73')o.position.y=visMode==='struct'?liftCur*14:0;else if(o.userData.lift)o.position.y=o.userData.baseY+(visMode==='struct'?liftCur*14:0)}}
+let explCur=0;const EXPL=26;const EXPLK=new Set(['24','24b','73','22','33']);function stepExpl(t,a){explCur+=(t-explCur)*a;if(Math.abs(explCur-t)<0.002)explCur=t;for(const {o,k} of MESH){if(EXPLK.has(k))o.position.y=explCur*EXPL;else if(o.userData.lift)o.position.y=o.userData.baseY+explCur*EXPL}}
 let hillCur=0;function stepHill(t,a){hillCur+=(t-hillCur)*a;if(Math.abs(hillCur-t)<0.003)hillCur=t;if(!hill)return;hill.visible=hillCur>0.01;hill.material.opacity=hillCur;hill.material.depthWrite=hillCur>0.98}
 function stepNight(n,a){const p=cur.night;cur.night+=(n-cur.night)*a;if(Math.abs(cur.night-n)<0.002)cur.night=n;const v=cur.night;if(p===v)return false;
  hemi.intensity=mix(0.55,0.2,v);scene.environmentIntensity=mix(0.55,0.14,v);renderer.toneMappingExposure=mix(0.88,1.35,v);scene.fog.color.copy(FOGD).lerp(FOGN,v);
@@ -417,10 +426,32 @@ function orbit(c,az,elv,R,mm=35,shift=0){const a=az*D2R,e=elv*D2R;const pos=V(c.
 // 点群を投影して、左右・上下の制約から距離と中心を閉じた式で求める（カードとの重なりは気にしない）
 let CLOUD=[];
 function buildCloud(){const cell=new Map();const v=new THREE.Vector3();
- for(const {o,k} of MESH){if(CTXK.has(k)||k==='26'||k==='29h')continue;o.updateMatrixWorld();const pa=o.geometry.attributes.position;const lift=(k==='24'||k==='73');
+ for(const {o,k} of MESH){if(CTXK.has(k)||k==='26'||k==='29h')continue;o.updateMatrixWorld();const pa=o.geometry.attributes.position;const lift=(k==='24'||k==='24b'||k==='73');
   for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(v.y<-8||v.y>40)continue;const key=Math.round(v.x/1.2)+','+Math.round(v.y/1.2)+','+Math.round(v.z/1.2)+(lift?'L':'');if(!cell.has(key))cell.set(key,[v.x,v.y,v.z,lift?1:0])}}
  if(SITELOOP){const st=Math.max(1,Math.floor(SITELOOP.length/160));for(let i=0;i<SITELOOP.length;i+=st){const p=SITELOOP[i];cell.set('t'+i,[p.x,p.y,p.z,0]);cell.set('b'+i,[p.x,PL_BOT,p.z,0])}}
  CLOUD=[...cell.values()]}
+
+// 分解用：リボンの下の板（RC・ガラス・笠木など、ほかの棟と同じレイヤに入っている物）を、リボンの高さで切り分ける（2026-12-09）
+function splitRibbon(){const top=new Map();const v=new THREE.Vector3();const key=(x,z)=>Math.floor(x)+','+Math.floor(z);
+ for(const {o,k} of MESH){if(k!=='24'&&k!=='24b')continue;o.updateMatrixWorld();const pa=o.geometry.attributes.position;
+  for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);const kk=key(v.x,v.z);if(!top.has(kk)||top.get(kk)<v.y)top.set(kk,v.y)}}
+ const T=new Map();for(const [kk,y] of top){const [cx,cz]=kk.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const k2=(cx+dx)+','+(cz+dz);if(!T.has(k2)||T.get(k2)<y)T.set(k2,y)}}
+ const SKIPK=new Set(['24','24b','73','22','33','26','27','29h','40','41','42','43','44','70','71','72','72b','67','61','56','57','58','68']);const add=[];
+ for(const ent of MESH){const {o,k}=ent;if(SKIPK.has(k))continue;o.updateMatrixWorld();let g=o.geometry;if(g.index)g=g.toNonIndexed();const pa=g.attributes.position;const n=pa.count/3;const mv=new Uint8Array(n);let cnt=0;
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  for(let t=0;t<n;t++){a.fromBufferAttribute(pa,3*t).applyMatrix4(o.matrixWorld);b.fromBufferAttribute(pa,3*t+1).applyMatrix4(o.matrixWorld);c.fromBufferAttribute(pa,3*t+2).applyMatrix4(o.matrixWorld);
+   const cx=(a.x+b.x+c.x)/3,cy=(a.y+b.y+c.y)/3,cz=(a.z+b.z+c.z)/3;const ty=T.get(key(cx,cz));if(ty!=null&&ty>1.2&&cy>Math.max(ty-2.4,0.8)&&cy<ty+1.6){mv[t]=1;cnt++}}
+  if(!cnt)continue;
+  const part=(keep)=>{const ng=new THREE.BufferGeometry();for(const nm of Object.keys(g.attributes)){const at=g.attributes[nm],sz=at.itemSize;const arr=new at.array.constructor(((keep?n-cnt:cnt))*3*sz);let w=0;
+    for(let t=0;t<n;t++){if((!!mv[t])===keep)continue;for(let j=0;j<3*sz;j++)arr[w++]=at.array[3*t*sz+j]}ng.setAttribute(nm,new THREE.BufferAttribute(arr,sz,at.normalized))}return ng};
+  const lift=new THREE.Mesh(part(false),o.material);lift.matrixAutoUpdate=o.matrixAutoUpdate;lift.position.copy(o.position);lift.quaternion.copy(o.quaternion);lift.scale.copy(o.scale);
+  lift.castShadow=o.castShadow;lift.receiveShadow=o.receiveShadow;lift.userData.lift=true;lift.userData.baseY=o.position.y;o.parent.add(lift);
+  o.geometry=part(true);add.push({o:lift,k})}
+ for(const x of add)MESH.push(x);return add.length}
+let CLOUDB=[],CLOUDX=[],CLOUDZ=[];function buildCuts(){const cell=new Map();const v=new THREE.Vector3();   // 図面の章：建物だけの点群（敷地の縁・台座の底は入れない）
+ for(const {o,k} of MESH){if(DRAWHIDE.has(k)||k==='70'||k==='71'||k==='72'||k==='72b')continue;o.updateMatrixWorld();const pa=o.geometry.attributes.position;const lift=EXPLK.has(k)||!!o.userData.lift;
+  for(let i=0;i<pa.count;i+=2){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(v.y<-2.2||v.y>30)continue;const key=Math.round(v.x)+','+Math.round(v.y)+','+Math.round(v.z)+(lift?'L':'');if(!cell.has(key))cell.set(key,[v.x,v.y,v.z,lift?1:0])}}
+ CLOUDB=[...cell.values()];CLOUDX=CLOUDB.filter(p=>p[0]>=DRWX-0.5);CLOUDZ=CLOUDB.filter(p=>p[2]<=DRWZ+0.5)}
 const boxPts=(c,h)=>{const r=[];for(const sx of[-1,1])for(const sy of[-1,1])for(const sz of[-1,1])r.push([c.x+sx*h.x,c.y+sy*h.y,c.z+sz*h.z,0]);return r};
 // 使える画面の範囲（中心x,中心y,幅,高さ：画面比）。縦画面だけは下のカードが画面を覆うので上側に寄せる
 const REG=()=>innerWidth<innerHeight?[.5,.34,.94,.6]:[.5,.5,.93,.88];
@@ -445,6 +476,10 @@ const CSTEP=[{az:40,el:26,cut:['none']},{pts:boxPts(V(-8,4,-11),V(23,4.5,7)),az:
 const RSTEP=[{pts:boxPts(V(-42,4,0),V(14,6,12)),az:-122,el:22},{pts:boxPts(V(22,2.5,1),V(10,4,11)),az:96,el:22},{pts:boxPts(V(-8,4,-11),V(23,4.5,7)),az:158,el:30},{az:32,el:36}];
 const SSTEP=[{c:V(0,0,10),az:158,el:46,R:240},{c:V(-2,0,2),az:166,el:40,R:150},{c:V(-5,0,2),az:140,el:30,R:92}];
 const FSTEP=[{blk:0,uni:1,rib:0,kou:0,gate:1,arr:0,hill:1},{blk:1,uni:1,rib:0,kou:0,gate:1,arr:0,hill:1},{blk:1,uni:0,rib:1,kou:0,gate:1,arr:0,hill:1},{blk:1,uni:0,rib:1,kou:1,gate:1,arr:0,hill:0},{blk:1,uni:0,rib:1,kou:1,gate:0,arr:1,hill:0},{blk:1,uni:0,rib:1,kou:1,gate:0,arr:0,hill:0}];
+const DRWX=-2,DRWZ=-3;   // 断面A（南北）は工房の楕円の開口を通る u=-2、断面B（東西）は v=3（three の z=-3）
+const DRW=[{az:-38,el:30,mm:90,ex:0,k:1.16},{az:-38,el:30,mm:90,ex:1,k:1.1},{az:-38,el:30,mm:90,ex:0,turn:1,k:1.16},
+ {az:0,el:1.5,mm:220,turn:1,k:1.02},{az:90,el:1.5,mm:220,turn:1,k:1.02},{az:180,el:1.5,mm:220,turn:1,k:1.02},{az:270,el:1.5,mm:220,k:1.02},
+ {az:270,el:1.5,mm:220,cut:['secw',DRWX],sun:[-20,62],k:1.04},{az:360,el:1.5,mm:220,cut:['secz',DRWZ],sun:[-20,58],k:1.04}];
 const cutU={x:null,t:null,season:1,touched:{x:false,t:false}};const DECL=[23.44,0,-23.44];
 const kou={yaw:0,drag:false,idle:0,t:11};
 let SC='hero',tnow=0;
@@ -459,6 +494,9 @@ function want(a){
   case 'question':{w={...orbit(C0,48+p*20,24+p*6,88+(1-p)*6),sun:STOPS[0].sun};break}
   case 'concept':{const i=stepOf(p,4);a.step=i;const t=localT(p,4);const st=CSTEP[i];w={...fitb(st.pts||CLOUD,st.az+t*12,st.el,{ymax:st.cut[0]==='plan'?st.cut[1]+0.3:1e9}),sun:[-35,40],cut:st.cut};break}
   case 'form':{const i=stepOf(p,6);a.step=i;const f=FSTEP[i];w={...fitb(CLOUD,30+p*40,36),sun:[-40,42],vis:i<5?'mass':'full',hill:f.hill,mass:f};break}
+  case 'draw':{const n=DRW.length,i=stepOf(p,n),t=localT(p,n);a.step=i;const d=DRW[i];const nx=DRW[Math.min(n-1,i+1)];
+   const e=d.turn?sstep(0.72,1,t):0;const az=d.az+(nx.az-d.az)*e;const el=d.el+(nx.el-d.el)*e;const ex=d.ex??0;
+   w={...fitb(d.cut?(d.cut[0]==='secz'?CLOUDZ:CLOUDX):CLOUDB,az,el,{mm:d.mm,lift:ex*EXPL,k:d.k||1}),sun:d.sun||[-35,42],cut:d.cut||['none'],expl:ex,vis:d.cut?'drawcut':'full'};break}
   case 'comp':{const lvc={B1:['plan',0.6],'1F':['plan',1.2],'2F':['plan',4.7]}[comp.lv];w={...fitb(CLOUD,comp.az,comp.el,{ymax:lvc[1]+0.3}),sun:[-30,50],cut:lvc,ov:comp.lv};break}
   case 'walk':{const v=walkAt(p);w={pos:v.pos,dir:v.dir,r:v.r,mm:v.mm,sun:v.sun,fade:v.fade,f:v.f,near:0.1};break}
   case 'day':{const i=stepOf(p,DAY.length);a.step=i;const d=DAY[i];const v=d.stop!=null?eye(STOPS[d.stop]):(d.view.target?look(d.view.pos,d.view.target,d.view.mm):eye(d.view));
@@ -470,7 +508,7 @@ function want(a){
   case 'struct':{const i=stepOf(p,2);a.step=i;w={...fitb(CLOUD,35+p*35,30,{lift:i*14}),sun:[-35,45],vis:'struct',lift:i};break}
   case 'free':{w={...fitb(CLOUD,48+tnow*2.2,28),sun:[-35,32]};break}
  }
- if(w){w.stage=({site:'site',walk:'eye',day:'eye',koubou:'eye'})[a.sc]||'dio';w.vis=w.vis||'full';w.cut=w.cut||['none'];w.hill=w.hill||0;w.night=w.night||0;w.lift=w.lift||0}
+ if(w){w.stage=({site:'site',walk:'eye',day:'eye',koubou:'eye',draw:'draw'})[a.sc]||'dio';w.expl=w.expl||0;w.vis=w.vis||'full';w.cut=w.cut||['none'];w.hill=w.hill||0;w.night=w.night||0;w.lift=w.lift||0}
  return w}
 const sX=$('sX'),sT=$('sT');
 const hm=h=>{let hh=Math.floor(h),mm=Math.round((h-hh)*60/5)*5;if(mm===60){hh++;mm=0}return `${hh}:${String(mm).padStart(2,'0')}`};
@@ -485,13 +523,14 @@ canvas.addEventListener('pointerdown',e=>{if(!(free||DRAGSC.includes(SC)))return
 canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
  if(free){const k=isTouch?0.006:0.004;yaw-=dx*k;pitch=clamp(pitch-dy*k,-1.2,1.2)}else if(SC==='comp'){comp.az-=dx*0.3;if(!isTouch)comp.el=clamp(comp.el+dy*0.2,20,85)}else if(SC==='koubou'){kou.yaw+=dx*0.25}dirty=2});
 const endDrag=e=>{if(drag&&e.pointerId===drag.id){drag=null;comp.drag=kou.drag=false;comp.idle=kou.idle=0}};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
-const feet=new THREE.Vector3();let yaw=0,pitch=0,vy=0;const keys={};let backY=0;
-const RAD=0.32,STEP=0.55,WALK=2.6,RUN=5.0;
+const UPV=new THREE.Vector3(0,1,0);const feet=new THREE.Vector3();let yaw=0,pitch=0,vy=0;const keys={};let backY=0;
+const RAD=0.32,STEP=0.35,WALK=2.6,RUN=5.0,SLIT=0.36;   // STEP：0.35mまでの段は上がる（畳の小上がり0.30m・階段0.2mは上がれる、ベンチ0.42mは上がれない）
+let freeStart=1;
 addEventListener('keydown',e=>{if(!free)return;keys[e.code]=true;if(e.code==='Escape')stopFree();if(/Arrow|Space/.test(e.code))e.preventDefault()});addEventListener('keyup',e=>{keys[e.code]=false});
-function startFree(i=1){if(!collider)return;backY=scrollY;const s=STOPS[i];const g=groundAt(s.pos[0],s.pos[2],s.pos[1]+0.5);feet.set(s.pos[0],g??s.pos[1]-EYE,s.pos[2]);yaw=s.yaw*D2R;pitch=0;vy=0;
+function startFree(i=1){if(!collider)return;freeStart=i;backY=scrollY;const s=STOPS[i];const g=groundAt(s.pos[0],s.pos[2],s.pos[1]+0.5);feet.set(s.pos[0],g??s.pos[1]-EYE,s.pos[2]);yaw=s.yaw*D2R;pitch=0;vy=0;
  free=true;camera.near=0.1;cur.near=0.1;body.classList.add('walking');setStage('eye','free');setVis('full');scene.fog.near=45;scene.fog.far=330;stepHill(0,1);stepNight(0,1);stepLift(0,1);clipS.type='none';CLIP.normal.set(0,-1,0);CLIP.constant=1e4;U.poche.value=0;for(const k in OV)OV[k].visible=false;earth.visible=earthFloor.visible=false;$('fade').style.opacity=0;setSun(-35,36);lens(0.5,35);$('wplace').textContent=STOPS[i].t;dirty=8}
 function stopFree(){free=false;body.classList.remove('walking');for(const k in keys)keys[k]=false;requestAnimationFrame(()=>scrollTo(0,backY));lens(cur.r,cur.mm);dirty=8}
-$('wexit').onclick=stopFree;$('freebtn').onclick=()=>startFree(1);
+$('wexit').onclick=stopFree;$('wreset').onclick=()=>{const s=STOPS[freeStart];const g=groundAt(s.pos[0],s.pos[2],s.pos[1]+0.5);feet.set(s.pos[0],g??s.pos[1]-EYE,s.pos[2]);yaw=s.yaw*D2R;pitch=0;vy=0;dirty=8};$('freebtn').onclick=()=>startFree(1);
 const joy=$('joy'),knob=joy.firstElementChild;let jv={x:0,y:0},jid=null;
 joy.addEventListener('pointerdown',e=>{jid=e.pointerId;joy.setPointerCapture(jid);jmove(e)});
 function jmove(e){if(e.pointerId!==jid)return;const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}jv={x,y};knob.style.transform=`translate(${x*36}px,${y*36}px)`}
@@ -504,7 +543,11 @@ function walkStep(dt){
  const fw=V(-Math.sin(yaw),0,-Math.cos(yaw)),rt=V(Math.cos(yaw),0,-Math.sin(yaw));
  let mv=fw.multiplyScalar(f*sp*dt).add(rt.multiplyScalar(s*sp*dt));
  for(let k=0;k<2&&mv.lengthSq()>1e-8;k++){const dir=mv.clone().normalize();let blocked=null;
-  for(const h of [0.45,1.2]){const r=hit(V(feet.x,feet.y+h,feet.z),dir,mv.length()+RAD);if(r){blocked=r;break}}
+  // 体の幅：左右45°の線が両方とも近くで当たる＝0.5mより狭いすき間。そこへは進まない（半開きの扉のすき間に入りこまない）
+  const dl=dir.clone().applyAxisAngle(UPV,Math.PI/4),dr=dir.clone().applyAxisAngle(UPV,-Math.PI/4);let slit=false;
+  for(const h of [0.45,1.2]){const o=V(feet.x,feet.y+h,feet.z);if(hit(o,dl,SLIT)&&hit(o,dr,SLIT)){slit=true;break}
+   const r=hit(o,dir,mv.length()+RAD);if(r){blocked=r;break}}
+  if(slit){mv.set(0,0,0);break}
   if(!blocked)break;const n=blocked.face?blocked.face.normal.clone():dir.clone().negate();n.y=0;
   if(n.lengthSq()<1e-6){mv.set(0,0,0);break}n.normalize();mv.sub(n.multiplyScalar(mv.dot(n)))}
  const nx=feet.clone().add(mv);const g=groundAt(nx.x,nx.z,feet.y+STEP);
@@ -538,7 +581,7 @@ function mixFor(a,w){if(free)return[.15,.05,.5,.5,0,0];if(a.sc==='walk'&&w&&w.f!
 // ===== 毎フレーム =====
 const camPos=V(...STOPS[0].pos),camDir=dirOf(STOPS[0].yaw);
 const fadeEl=$('fade'),shade=$('shade'),phone=$('phone'),qLines=[...document.querySelectorAll('[data-q]')],qEnd=$('qEnd');
-const NOTES={site:[...document.querySelectorAll('[data-site]')],reading:[...document.querySelectorAll('[data-rd]')],concept:[...document.querySelectorAll('[data-step]')],form:[...document.querySelectorAll('[data-fm]')],struct:[...document.querySelectorAll('[data-st]')],day:DCARDS};
+const NOTES={site:[...document.querySelectorAll('[data-site]')],reading:[...document.querySelectorAll('[data-rd]')],concept:[...document.querySelectorAll('[data-step]')],form:[...document.querySelectorAll('[data-fm]')],struct:[...document.querySelectorAll('[data-st]')],draw:[...document.querySelectorAll('[data-dr]')],day:DCARDS};
 let last=performance.now(),acc=0,cnt=0,prevSc='',prevId='',mixKey='';const prevStep={};
 function adapt(ms){acc+=ms;cnt++;if(cnt<40)return;const a=acc/cnt;acc=0;cnt=0;
  const PRMIN=isTouch?0.75:1;if(a>34&&PR>PRMIN){PR=Math.max(PRMIN,PR-0.25)}else if(a<15&&PR<PRMAX){PR=Math.min(PRMAX,PR+0.25)}else return;renderer.setPixelRatio(PR);composer.setPixelRatio(PR);resize()}
@@ -565,12 +608,13 @@ function frame(now){
    if(hillCur!==w.hill){stepHill(w.hill,ka);move=true}
    if(visMode==='mass'&&w.mass){if(stepMass(w.mass,ka))move=true}
    if(Math.abs(liftCur-w.lift)>0.002){stepLift(w.lift,ka);move=true}
+   if(stage==='draw'||explCur>0){if(Math.abs(explCur-w.expl)>0.001||(stage!=='draw'&&explCur>0)){stepExpl(stage==='draw'?w.expl:0,stage==='draw'?ka:1);move=true}}
    if(stepNight(w.night,ka))move=true;
    {const bo=SC==='cut'||SC==='koubou';if(bo!==BOOST){BOOST=bo;dirty=4}hemi.intensity=mix(0.55,0.2,cur.night)*(BOOST?0.5:1);beamMat.opacity=SC==='koubou'?0.09:0.2;beamStep(BOOST)}
    if(stepClip(w.cut,ka))move=true;earthStep();
    for(const k2 in OV){const on=w.ov===k2;if(OV[k2].visible!==on){OV[k2].visible=on;move=true}}
    if(w.ov){for(const x of OVM){if(x.r.fl!==w.ov)continue;const op=!comp.sel?0.66:(x.g.k===comp.sel?0.88:0.1);if(Math.abs(x.mesh.material.opacity-op)>0.01){x.mesh.material.opacity+=(op-x.mesh.material.opacity)*ka;move=true}}}
-   if(stage==='dio'){scene.fog.near=1e5;scene.fog.far=2e5}else if(stage==='eye'){scene.fog.near=45;scene.fog.far=330}else{const alt=Math.max(0,camPos.y);scene.fog.near=Math.max(150,alt*1.1);scene.fog.far=Math.max(700,alt*3.2)}
+   if(stage==='dio'||stage==='draw'){scene.fog.near=1e5;scene.fog.far=2e5}else if(stage==='eye'){scene.fog.near=45;scene.fog.far=330}else{const alt=Math.max(0,camPos.y);scene.fog.near=Math.max(150,alt*1.1);scene.fog.far=Math.max(700,alt*3.2)}
    camera.position.copy(camPos);camera.lookAt(camPos.clone().add(camDir));if(move||dirty>0){lens(cur.r,cur.mm);setSun(cur.sun[0],cur.sun[1])}
    fadeEl.style.opacity=(SC==='walk'?w.fade:0).toFixed(3);
    if(SC==='walk'){for(let i=0;i<N;i++){const on=Math.abs(a.p-STOP_P[i])<HOLD+0.012||(i===0&&a.p<0.012)||(i===N-1&&a.p>STOP_P[i]-HOLD);CARDS[i].classList.toggle('on',on);DOTS[i].classList.toggle('on',on)}
@@ -582,7 +626,7 @@ function frame(now){
  const m=mixFor(a,w);const key=m.map(v=>v.toFixed(2)).join();if(key!==mixKey){mixKey=key;setMix(m)}
  if((move||dirty>0)&&(SC!=='none'||free)){if(dirty>0)dirty--;composer.render(dt);adapt(ms)}
  requestAnimationFrame(frame)}
-const SNAPN={site:3,reading:4,concept:4,form:6,day:6,struct:2};
+const SNAPN={site:3,reading:4,concept:4,form:6,day:6,struct:2,draw:9};
 function buildSnaps(){document.querySelectorAll('.snap').forEach(e=>e.remove());
  for(const sec of SECS){const add=y=>{const e=document.createElement('i');e.className='snap';e.style.top=Math.round(y)+'px';e.setAttribute('aria-hidden','true');sec.append(e)};add(0);
   const H=sec.offsetHeight-innerHeight;if(H<=0)continue;const sc=sec.dataset.scene;

@@ -117,7 +117,8 @@ body.ready #snd{display:inline-flex}
 .q-small{font-size:clamp(15px,1.7vw,18px);line-height:2;color:rgba(241,243,241,.72);max-width:34em;margin:26px auto 0;opacity:0;transition:opacity .7s}
 .q-end{font-weight:900;font-size:clamp(22px,3.4vw,38px);line-height:1.5;margin:0;opacity:0;transition:opacity .7s;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 .q-stack{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}
-#site{height:340vh}#reading{height:440vh}#concept{height:440vh}#form{height:620vh}#comp{height:260vh}#walk{height:1100vh}#day{height:640vh}#koubou{height:300vh}#cut{height:340vh}#struct{height:300vh}#free{height:150vh}
+#site{height:340vh}#reading{height:440vh}#concept{height:440vh}#form{height:620vh}#comp{height:260vh}#walk{height:1100vh}#day{height:640vh}#koubou{height:300vh}#cut{height:340vh}#struct{height:300vh}#draw{height:900vh}
+body.draw #toc a span{color:#555}#free{height:150vh}
 .tools{position:absolute;right:clamp(16px,5vw,80px);top:clamp(70px,11vh,110px);display:flex;flex-direction:column;gap:10px;align-items:flex-end;width:min(380px,calc(100vw - 32px))}
 .tools>*{pointer-events:auto}
 .panel{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;box-shadow:0 8px 30px rgba(20,40,30,.12);width:100%}
@@ -244,6 +245,7 @@ body.walking main,body.walking footer,body.walking #toc,body.walking .back,body.
 body.walking #walkui{display:block}
 body.walking #c{touch-action:none;cursor:grab}
 #wexit{position:fixed;left:max(14px,2.4vw);top:max(12px,2vh);z-index:30}
+#wreset{position:fixed;left:max(14px,2.4vw);top:calc(max(12px,2vh) + 54px);z-index:30}
 #whint{position:fixed;left:50%;top:max(16px,3vh);transform:translateX(-50%);background:var(--card);padding:8px 18px;border-radius:99px;font-size:14px;color:var(--sub);z-index:30;white-space:nowrap}
 #wplace{position:fixed;left:max(14px,2.4vw);bottom:max(14px,2.4vh);z-index:30;background:var(--card);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700}
 body.touch #wplace,body.touch #whint{display:none}
@@ -317,7 +319,7 @@ body.touch #joy{display:block}
  <div class="stick">
   <div class="note" data-site="0"><span class="label">Site</span><h2>駅から1分の、ただの丘。</h2><p>千葉工業大学の津田沼キャンパスは、JR津田沼駅から歩道橋を渡って1分。1日に約9万人が乗り降りする駅の目の前にある。</p></div>
   <div class="note" data-site="1"><span class="label">Site</span><h2>線路と駅と、大学の中心のあいだ。</h2><ul><li><b>北</b>：総武線。電車の音と振動が届く。</li><li><b>東</b>：津田沼駅。人はこちらからやって来る。</li><li><b>南</b>：高層の1号館。キャンパスの中心。</li><li><b>西</b>：5号館。大学の図書館がある。</li></ul></div>
-  <div class="note" data-site="2"><span class="label">Site</span><h2>今は、芝の丘が広がるだけ。</h2><p>キャンパスの真ん中の芝生広場は、なだらかな芝の丘が広がっているだけで、座る場所も、何かをする場所もない。</p></div>
+  <div class="note" data-site="2"><span class="label">Site</span><h2>何もない丘は、まだ余白ではない。</h2><p>キャンパスの真ん中の芝生広場は、なだらかな芝の丘が広がっているだけ。座る場所も、とどまる理由もなく、人はほとんど通り過ぎていく。何もない場所と、何もしないでいられる場所は違う。</p></div>
  </div>
 </section>
 
@@ -378,15 +380,28 @@ body.touch #joy{display:block}
 
 <section id="form" class="ch" data-scene="form" data-toc="形の成り立ち">
  <div class="stick">
-  <div class="note" data-fm="0"><span class="label">Form</span><span class="stepn">00　敷地</span><h2>楕円をほどき、屋根を道にし、工房を沈める。</h2><p>芝の丘から、形が決まるまでを手順で見る。</p></div>
+  <div class="note" data-fm="0"><span class="label">Form</span><span class="stepn">00　敷地</span><h2>楕円をほどき、丘をめくり、工房を沈める。</h2><p>芝の丘から、形が決まるまでを手順で見る。</p></div>
   <div class="note" data-fm="1"><span class="label">Form</span><span class="stepn">01 / 05</span><h2>楕円の輪をほどいて並べる。</h2><p>中庭を囲む楕円の輪を置き、ほどく。駅側（東）から入って、奥（西）へ進むほど静かになる並びにする。</p></div>
-  <div class="note" data-fm="2"><span class="label">Form</span><span class="stepn">02 / 05</span><h2>芝の屋根を、道にする。</h2><p>芝の屋根を一筆書きのリボンにして、入口から西の段々の塔の上（約8.5m）まで上げる。棟の高さも、奥へ行くほど高くなる。</p></div>
+  <div class="note" data-fm="2"><span class="label">Form</span><span class="stepn">02 / 05</span><h2>丘を一枚めくって、道にする。</h2><p>芝の丘は消さない。一枚めくって持ち上げ、入口から西の段々の塔の上（約8.5m）まで上る屋上の道としてのこす。めくった下に、手仕事の工房を入れる。</p></div>
   <div class="note" data-fm="3"><span class="label">Form</span><span class="stepn">03 / 05</span><h2>リボンの下に、工房を沈める。</h2><p>リボンの下を1.8m掘り下げて工房を置く。線路側は土で閉じ、中庭側にだけ開く。</p></div>
   <div class="note" data-fm="4"><span class="label">Form</span><span class="stepn">04 / 05</span><h2>輪に、3つの門をあける。</h2><p>閉じかけた輪では、中庭へ入るのに細いすき間を抜けるしかなかった。南は産学連携の箱を持ち上げたピロティ、東は屋根のある通り土間、西は共創ひろば。雨の日も、屋根の下を通って中庭へ入れる。</p></div>
-  <div class="note" data-fm="5"><span class="label">Form</span><span class="stepn">05 / 05</span><h2>そして、形になる。</h2><p>白い模型が、素材と家具の入った建物に置き換わる。</p></div>
+  <div class="note" data-fm="5"><span class="label">Form</span><span class="stepn">05 / 05</span><h2>そして、形になる。</h2><p>白い模型が、素材と家具の入った建物に置き換わる。屋根は、その下ですることの形。何もしない所だけが、ただの芝になる。</p></div>
  </div>
 </section>
 
+<section id="draw" class="ch" data-scene="draw" data-toc="模型を図面のように見る">
+ <div class="stick">
+  <div class="note" data-dr="0"><span class="label">Drawings</span><h2>建物と道路だけにする。</h2><p>周りの棟と芝生を消して、図面と同じ白い紙の上に置く。</p></div>
+  <div class="note" data-dr="1"><span class="label">Drawings</span><h2>芝のリボンを持ち上げる。</h2><p>屋上の芝のリボンを一枚はがすと、下に半地下の工房と、中庭を囲む棟の輪が現れる。</p></div>
+  <div class="note" data-dr="2"><span class="label">Drawings</span><h2>もとに戻して、外から見る。</h2><p>リボンをかぶせ直して、まわりを一周する。</p></div>
+  <div class="note" data-dr="3"><span class="label">Drawings</span><h2>南立面</h2><p>中庭へ入る門の側。キャンパスの通りに面する。</p></div>
+  <div class="note" data-dr="4"><span class="label">Drawings</span><h2>東立面</h2><p>駅側。芝の段々からリボンへ上がり、通り土間（東の門）から中庭へ入る。</p></div>
+  <div class="note" data-dr="5"><span class="label">Drawings</span><h2>北立面</h2><p>線路側。土とRCで閉じ、芝のリボンが東から西へ上っていく。</p></div>
+  <div class="note" data-dr="6"><span class="label">Drawings</span><h2>西立面</h2><p>5号館側。段々の塔と共創ひろば。</p></div>
+  <div class="note" data-dr="7"><span class="label">Drawings</span><h2>断面A（南北）</h2><p>工房の楕円の開口で切る。線路側は土で閉じ、中庭側は大きな引き戸で開く。</p></div>
+  <div class="note" data-dr="8"><span class="label">Drawings</span><h2>断面B（東西）</h2><p>5号館側の段々の塔から、中庭と段々のくぼみ、コワーキング、入口の芝の段々へ。</p></div>
+ </div>
+</section>
 <section id="comp" class="ch" data-scene="comp" data-toc="構成">
  <div class="stick">
   <div class="tools">
@@ -398,7 +413,24 @@ body.touch #joy{display:block}
  </div>
 </section>
 
+<section class="paper sec" id="power" data-scene="none" data-toc="電源の地図">
+ <div class="wrap">
+  <div class="head"><span class="label">Power Map</span><h2 class="h">電源は、画面で仕事をする部屋にだけ。</h2><p class="lead">プロジェクトオフィスやコワーキングは、画面に向かう部屋になる。だからコンセントは机のある部屋にだけ置き、芝のリボン・畳・縁側・中庭・段々のくぼみには置かない。部屋を出ると、電源はない。</p></div>
+  <div class="stack">
+   <figure class="fig"><img src="img/power-s.webp" data-full="img/power.webp" alt="電源の地図" loading="lazy"><figcaption><b>電源の地図</b>緑＝電源なし（屋上・中庭を含めて約1,420㎡）／青＝机の電源（約530㎡）／橙＝道具と催しの電源</figcaption></figure>
+  </div>
+ </div>
+</section>
+
 <!-- ===== 第3幕 空間 ===== -->
+<section class="paper sec" id="rain" data-scene="none" data-toc="雨の日の地図">
+ <div class="wrap">
+  <div class="head"><span class="label">Rain Map</span><h2 class="h">雨の日は、屋根の下が余白になる。</h2><p class="lead">芝のリボンと中庭は、雨の日には使えない。そのかわり、屋根のある屋外が合わせて約400㎡ある。共創ひろば、ピロティ、通り土間、大屋根の軒下、2階の外廊下の下、コワーキングの軒下。棟から棟へ移るときにぬれるのは、多くが1m足らず。いちばん長くぬれるのは、工房へ下りるとき。</p></div>
+  <div class="stack">
+   <figure class="fig"><img src="img/rain-s.webp" data-full="img/rain.webp" alt="雨の日の地図" loading="lazy"><figcaption><b>雨の日の地図</b>青＝屋根のある屋外（約400㎡）／赤＝棟から棟へ移るときにぬれる区間（いちばん短い所の長さ）</figcaption></figure>
+  </div>
+ </div>
+</section>
 <section id="walk" class="ch" data-scene="walk" data-toc="動線と体験">
  <div class="stick">
   <div id="meter" aria-hidden="true"><span>見る</span><span>聞く</span><span>嗅ぐ</span><span>触れる</span><span>味わう</span></div>
@@ -421,11 +453,11 @@ body.touch #joy{display:block}
    <h2>リボンの下の、半地下の工房。</h2>
    <p>課題の「最も長く滞在する空間」として選んだのは工房。芝のリボンの下を1.8m掘り下げてつくった、木・土・布を扱う手仕事の場所。デジタル加工は学内の既存の工作センターが担うので、ここは手仕事に絞った。</p>
    <dl>
-    <dt>光</dt><dd>真ん中の楕円の開口（約13×5.6m、上を歩けるガラス）から、ろくろの輪へ光が落ちる。</dd>
+    <dt>光</dt><dd>真ん中の楕円の開口（約13×5.6m、上を歩けるガラス）から、みんなの大テーブルへ光が落ちる。</dd>
     <dt>高さ</dt><dd>リボンの上り坂がそのまま天井になり、東の5.3mから西の7.4mへ高くなる。</dd>
     <dt>囲い</dt><dd>線路側は杉板型枠のRCの壁で閉じ、音と振動を受け止める。中庭側は細い黒皮鉄のサッシと大きな引き戸で開く。</dd>
     <dt>入り方</dt><dd>中庭から段々のくぼみ（杉のデッキ）で下りる。段は客席にもなり、作る人と見る人が同じ段に座る。</dd>
-    <dt>配置</dt><dd>楕円の下に陶芸の輪（ろくろ8台）。手前に木工の作業台とみんなの大テーブル、布と染め。奥に機械室と窯。</dd>
+    <dt>配置</dt><dd>楕円の下に、みんなの大テーブル。中庭側にろくろの列（8台、段々のほうを向く）と木工の作業台、布と染め。奥に機械室と窯。</dd>
     <dt>素材</dt><dd>土間コンクリート（木工の場所は木れんが）、杉板型枠の打放し、黒皮鉄。</dd>
    </dl>
    <label class="sl">時刻（春分の日）<output id="oKT"></output><input id="sKT" type="range" min="7" max="17" step="0.05" value="11"></label>
@@ -495,7 +527,7 @@ body.touch #joy{display:block}
    <div class="cmp"></div>
   </div>
   <div class="study" data-study="roof">
-   <div><h3>コワーキングの屋根 ― 波</h3><p>コワーキングの屋根を4案で比べ、隣の芝のリボンや段々のうねりと呼応する、ゆるく2回うねる屋根を選んだ。同じ曲げの集成材をくり返して使える。</p><div class="opts"></div></div>
+   <div><h3>コワーキングの屋根 ― 波</h3><p>7時から23時まで、いちばん長く座る場所。屋根を4案で比べ、ゆるく2回うねる屋根を選んだ。天井の高さが3.8mから5.9mまで変わり、同じ部屋の中で、低い所と高い所を選んで座れる。</p><p>金属の屋根は雨の音を拾い、谷に集まった水は鎖樋から水鉢へ落ちる。画面に向かっていても、耳で天気がわかる。</p><div class="opts"></div></div>
    <div class="cmp"></div>
   </div>
   <div class="study" data-study="sw">
@@ -552,6 +584,7 @@ body.touch #joy{display:block}
 
 <div id="walkui">
  <button id="wexit" class="btn main" type="button">← ページに戻る</button>
+ <button id="wreset" class="btn" type="button">出発点に戻る</button>
  <div id="whint">ドラッグで見回す ／ WASD・矢印キーで歩く（Shiftで走る）</div>
  <div id="wplace"></div>
  <div id="joy" aria-hidden="true"><i></i></div>
