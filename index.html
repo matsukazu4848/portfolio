@@ -1279,6 +1279,89 @@ a.arc-appicon:hover .tip{opacity:1;transform:translateX(-50%) translateY(0)}
   .tk-paintcmp{gap:10px}
   .tk-paintcmp figcaption br,.tk-cmp figcaption br{display:none}
 }
+
+/* ===== v2: work cards (cover always visible) ===== */
+section.block#works{background:var(--bg);margin-top:-40px;z-index:2;padding-top:clamp(64px,8vw,104px)}
+section.block.about{z-index:3}
+.wk-lead{color:var(--muted);font-size:15.5px;margin-top:12px}
+.wk-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(24px,3.2vw,44px)}
+.wk{display:block;color:inherit;text-decoration:none;outline:none;min-width:0}
+.wk-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.6vw,48px);align-items:center}
+.wk-fig{position:relative;padding-top:24px}
+.wk-tab{position:absolute;left:0;top:0;height:25px;display:flex;align-items:center;padding:0 16px 0 13px;
+  background:#f49d37;color:#3b2408;font-size:11.5px;font-weight:700;letter-spacing:.08em;border-radius:9px 16px 0 0;white-space:nowrap}
+.wk-img{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:0 14px 14px 14px;background:#cfd3d8;
+  border-top:4px solid #f49d37;box-shadow:0 22px 36px -22px rgba(27,36,48,.45);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.wk-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.wk:hover .wk-img,.wk:focus-visible .wk-img{transform:translateY(-6px);box-shadow:0 34px 44px -24px rgba(27,36,48,.5)}
+.wk:hover .wk-img img,.wk:focus-visible .wk-img img{transform:scale(1.04)}
+.wk-body{padding-top:18px}
+.wk-top .wk-body{padding-top:24px}
+.wk h3{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(20px,2.3vw,26px);line-height:1.35;color:var(--navy)}
+.wk-top h3{font-size:clamp(26px,3.3vw,38px)}
+.wk-what{margin-top:8px;font-size:15px;line-height:1.85;color:#3a4654}
+.wk-top .wk-what{font-size:16px;margin-top:12px}
+.wk-meta{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.wk-meta li{font-size:12px;line-height:1.5;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:#55606d;background:rgba(255,255,255,.55)}
+.wk-meta li.r{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.wk-more{display:inline-flex;gap:7px;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--orange)}
+.wk-more i{font-style:normal;transition:transform .35s var(--ease)}
+.wk:hover .wk-more i,.wk:focus-visible .wk-more i{transform:translateX(5px)}
+.wk:focus-visible .wk-img{outline:3px solid var(--orange);outline-offset:3px}
+.wk-subhead{display:flex;align-items:center;gap:18px;margin:clamp(64px,8vw,96px) 0 clamp(28px,3.4vw,40px)}
+.wk-rule{flex:1;height:1px;background:var(--line)}
+.wk-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.4vw,52px) clamp(20px,2.6vw,34px)}
+.wk-sub .wk h3{font-size:19px}
+.wk-sub .wk-what{font-size:14px;line-height:1.8}
+.wk-sub .wk-body{padding-top:15px}
+.wk-sub .wk-more{display:none}
+.wk-sub .wk-meta li{font-size:11.5px;padding:3px 10px}
+/* about strip on the top page */
+.about-mini{padding:clamp(72px,9vw,112px) 0 !important}
+.am-grid{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.am-text p{font-size:16px;line-height:1.95;color:#3a4250;max-width:54ch;margin-top:14px}
+.am-text p b{color:var(--navy)}
+.am-btn{display:inline-block;margin-top:26px;background:var(--navy);color:#fff;border:none;border-radius:999px;padding:13px 26px;
+  font-size:14.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.am-btn:hover{background:var(--orange);transform:translateY(-2px)}
+/* about page: design statement moved here */
+.ab-design{margin-bottom:clamp(56px,8vw,88px)}
+.ab-design .about-stmt{grid-template-columns:1.25fr 1fr;gap:40px;padding:0 0 clamp(40px,6vw,60px)}
+.ab-design .beats{border-top:1px solid var(--line);padding-top:clamp(36px,5vw,52px)}
+/* next project (injected at the end of every project view) */
+.nx{position:relative;z-index:3;background:var(--navy);color:#fff;padding:clamp(52px,7vw,84px) 24px clamp(48px,6vw,72px)}
+.nx-in{max-width:880px;margin:0 auto}
+.nx-k{display:block;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#f49d37;margin-bottom:18px}
+.nx-card{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) auto;gap:clamp(18px,3vw,34px);align-items:center;color:#fff;text-decoration:none;
+  padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .3s,transform .4s var(--ease)}
+.nx-card:hover,.nx-card:focus-visible{background:rgba(255,255,255,.11);transform:translateY(-3px)}
+.nx-img{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#2b3543}
+.nx-img img{width:100%;height:100%;object-fit:cover;display:block}
+.nx-t b{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(20px,2.6vw,28px);line-height:1.35}
+.nx-t i{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:#f49d37;margin-bottom:6px;font-weight:700}
+.nx-t em{display:block;font-style:normal;font-size:14px;line-height:1.75;color:rgba(255,255,255,.74);margin-top:8px}
+.nx-ar{font-size:24px;padding-right:8px;transition:transform .35s var(--ease)}
+.nx-card:hover .nx-ar{transform:translateX(6px)}
+.nx-all{display:block;margin:26px auto 0;background:none;border:none;color:rgba(255,255,255,.72);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+.nx-all:hover{color:#fff;border-color:#fff}
+@media (max-width:760px){
+  .wk-feat{grid-template-columns:1fr;gap:44px}
+  .wk-top{grid-template-columns:1fr;gap:0}
+  .wk-top .wk-body{padding-top:18px}
+  .wk-top h3{font-size:25px}
+  .wk-sub{grid-template-columns:1fr 1fr;gap:34px 14px}
+  .wk-sub .wk h3{font-size:16px}
+  .wk-sub .wk-what{font-size:12.5px;line-height:1.7}
+  .wk-sub .wk-tab{font-size:10px;height:22px;padding:0 11px 0 9px;letter-spacing:.04em}
+  .wk-sub .wk-fig{padding-top:21px}
+  .wk-sub .wk-meta li:not(.r){display:none}
+  .am-grid{grid-template-columns:1fr;gap:28px}
+  .am-grid .self-figure{max-width:200px}
+  .ab-design .about-stmt{grid-template-columns:1fr;gap:26px}
+  .nx-card{grid-template-columns:1fr;gap:14px;padding:14px}
+  .nx-ar{display:none}
+}
 </style>
 <link rel="preload" as="image" href="assets/hero2/crow.webp?v=1">
 <link rel="preload" as="image" href="assets/hero2/koi.webp?v=1">
@@ -1292,7 +1375,7 @@ a.arc-appicon:hover .tip{opacity:1;transform:translateX(-50%) translateY(0)}
 <link rel="preload" as="image" href="assets/hero2/park.webp?v=1">
 <style id="hv2css">
 /* ===== hero v2: photo mosaic + liquid glass (scoped to #hv2) ===== */
-#hv2{height:100svh;min-height:520px;background:#0a0c10;touch-action:none;cursor:default}
+#hv2{height:100svh;min-height:520px;background:#0a0c10;touch-action:pan-y;cursor:default}
 #hv2 .hv2-abs{position:absolute;inset:0}
 #hv2Board{position:absolute;inset:0;z-index:1}
 .hv2-tile{position:absolute;overflow:hidden;cursor:pointer;opacity:1;will-change:left,top,width,height,opacity}
@@ -1383,6 +1466,32 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
   #hv2Ttext .nm{font-size:clamp(26px,8.2vw,40px)}
   #hv2Ttext .pf{letter-spacing:.6em;text-indent:.6em}
 }
+
+/* --- v2: lead line on the hero (what this person makes) --- */
+#hv2{isolation:isolate} /* keep the hero's scrim/lead under the next section's rounded top */
+#hv2Down{bottom:56px}
+#hv2Scrim{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:25;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,10,14,0) 0%,rgba(8,10,14,.5) 46%,rgba(8,10,14,.86) 100%);
+  opacity:0;transition:opacity 1.2s ease .15s}
+#hv2Lead{position:absolute;left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);bottom:clamp(70px,9vh,104px);z-index:31;
+  pointer-events:none;color:#fff;opacity:0;transform:translateY(14px);
+  transition:opacity 1s ease .35s,transform 1s cubic-bezier(.22,.61,.36,1) .35s}
+body.hv2-ready #hv2Scrim{opacity:1}
+body.hv2-ready #hv2Lead{opacity:1;transform:none}
+#hv2Lead .l1{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(21px,2.9vw,40px);
+  line-height:1.42;letter-spacing:.02em;text-shadow:0 2px 22px rgba(0,0,0,.45)}
+#hv2Lead .l1 br.sp{display:none}
+#hv2Lead .l2{margin-top:clamp(12px,1.5vw,18px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+  font-size:clamp(12.5px,1.15vw,14.5px);color:rgba(255,255,255,.86);letter-spacing:.04em}
+#hv2Lead .l2 b{font-weight:700;color:#fff}
+#hv2Lead .l2 .dom{padding-left:18px;border-left:1px solid rgba(255,255,255,.4)}
+@media (max-width:760px){
+  #hv2Lead{bottom:100px}
+  #hv2Lead .l1 br.sp{display:inline}
+  #hv2Lead .l1{font-size:clamp(19px,5.6vw,25px)}
+  #hv2Lead .l2 .dom{padding-left:0;border-left:none;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){#hv2Lead,#hv2Scrim{transition:none}}
 </style>
 
 </head>
@@ -1393,7 +1502,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
     <div class="brand" onclick="go('home')">Kazuma Matsumura<span style="color:var(--orange)">.</span></div>
     <div class="nav-links">
       <a href="#works" onclick="go('home','works');return false;">Work</a>
-      <a href="#about" onclick="go('home','about');return false;">About</a>
+      <a href="#/about" onclick="go('about');return false;">About</a>
     </div>
   </div>
 </nav>
@@ -1436,152 +1545,122 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
     <div id="hv2Cue" aria-hidden="true"><span id="hv2CueMouse"></span><span id="hv2CueSwipe"></span></div>
     <div id="hv2Tapcue" aria-hidden="true"></div>
     <div id="hv2Down" aria-hidden="true"></div>
+    <div id="hv2Scrim" aria-hidden="true"></div>
+    <div id="hv2Lead">
+      <p class="l1">Webサイト、アプリ、<br class="sp">プロダクト、建築。<br>使う人の体験から考えて、<br class="sp">形になるまでつくります。</p>
+      <p class="l2"><b>松村 和真</b><span>千葉工業大学 デザイン科学科 4年</span></p>
+    </div>
     <div class="hero-loader" aria-hidden="true"><div class="ring"></div><div class="lt">Loading</div></div>
   </header>
 
-  <section class="block about" id="about">
+  <section class="block" id="works">
     <div class="wrap">
-      <div class="about-stmt">
-        <div class="stmt-video reveal">
-          <video autoplay muted loop playsinline preload="auto" poster="assets/about-video-poster.jpg">
-            <source src="assets/about-video.mp4?v=3" type="video/mp4">
-          </video>
-        </div>
-        <div class="stmt-text">
-          <div class="label reveal">About my design</div>
-          <h2 class="stmt-title reveal" data-d="1"><span class="ln"><i>前提を疑い、</i></span><span class="ln"><i>形を問い直す。</i></span></h2>
-          <p class="stmt-body reveal" data-d="2">身の回りのモノや空間には、誰も疑わない「当たり前」が潜んでいる。私はその前提に立ち止まり、「なぜそうなっているのか」を問い直すことから制作を始める。問いが深まるほど、見えてくる形がある。</p>
-        </div>
+      <div class="sec-head">
+        <div class="label reveal">Selected Work</div>
+        <h2 class="h-sec reveal" data-d="1">つくったもの</h2>
+        <p class="wk-lead reveal" data-d="2">まずは、代表的な3つから。</p>
       </div>
-      <div class="about-self">
-        <div class="self-head">
-          <div class="label reveal">About me</div>
-          <h2 class="h-sec reveal" data-d="1">面白がって、やってみる。</h2>
-        </div>
-        <div class="self-grid">
-          <div class="self-figure reveal is-link" onclick="go('about')" tabindex="0" role="button" aria-label="詳しい自己紹介を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('about');}">
-            <img src="assets/about-me.webp?v=2" alt="竹を加工する制作風景">
-            <span class="fig-cue"><span class="fig-cue-pill">この人を、もっと知る →</span></span>
+      <div class="wk-feat">
+        <a class="wk wk-top reveal" data-d="1" href="#/tsukulabon" onclick="go('tsukulabon');return false;">
+          <div class="wk-fig"><span class="wk-tab">Web・体験デザイン</span><div class="wk-img" style="view-transition-name:vt-tsukulabon"><img src="assets/tsukulabon/cover.jpg?v=1" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>つくラボン</h3>
+            <p class="wk-what">学祭ブースの公式サイト。頭の中にあった「こういう体験にしたい」を、AIと一緒に8日間で形にした。</p>
+            <ul class="wk-meta"><li class="r">Xで約20万回表示</li><li>2026年</li><li>8日間で制作</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
           </div>
-          <div class="beats">
-            <div class="beat reveal" data-d="1"><span class="beat-k">関心</span><p>いま惹かれているのは、人そのものを扱う学問——言語学・文化人類学・認知科学。人がどう世界を捉え、なぜそう振る舞うのかを知るほど、「当たり前」の奥に隠れた"本当の問題"が見えてくる。だから、問題を見つけて、解いていく。それが誰かのためになると信じているから、手が動く。</p></div>
-            <div class="beat reveal" data-d="2"><span class="beat-k">観察</span><p>その目は、写真で養われた。レンズ越しに世界を見ていると、ふだん素通りするものの形や理由に気づく。</p></div>
-            <div class="beat reveal" data-d="3"><span class="beat-k">道具</span><p>新しいものは、まず使い倒す。AIも道具として手に馴染ませ、足りなければ自分で組む。技術が変わることは、こわがるより面白がりたい。</p></div>
-            <div class="beat reveal" data-d="4"><span class="beat-k">これから</span><p>AIが普及していくなかでも、確かな軸を持っていたい。デザインの力を信じて、挑戦を続けられる作り手であり続ける。</p></div>
+        </a>
+        <a class="wk  reveal" data-d="1" href="#/arco" onclick="go('arco');return false;">
+          <div class="wk-fig"><span class="wk-tab">UI/UXデザイン</span><div class="wk-img" style="view-transition-name:vt-arco"><img src="assets/arco-cover-v2.webp?v=1" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>Arco</h3>
+            <p class="wk-what">旅のあとに、スマホのデータと仲間の記録から「もう一つの旅」を再構成するiOSアプリの提案。</p>
+            <ul class="wk-meta"><li class="r">動くプロトタイプ公開中</li><li>2026年</li><li>個人制作</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
           </div>
-        </div>
+        </a>
+        <a class="wk  reveal" data-d="2" href="gokan/">
+          <div class="wk-fig"><span class="wk-tab">建築・空間デザイン</span><div class="wk-img" style="view-transition-name:vt-gokan"><img src="assets/gokan-main.webp" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>Gokan</h3>
+            <p class="wk-what">駅前キャンパスの芝の丘に、学生・地域の人・企業が共にものをつくる施設を設計した。</p>
+            <ul class="wk-meta"><li class="r">3Dで見られる</li><li>個人課題</li><li>図書館分館・工房ほか</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+      </div>
+      <div class="wk-subhead reveal"><span class="label">More Work</span><span class="wk-rule"></span></div>
+      <div class="wk-sub">
+        <a class="wk  reveal" data-d="1" href="#/vn" onclick="go('vn');return false;">
+          <div class="wk-fig"><span class="wk-tab">AI・UXデザイン</span><div class="wk-img" style="view-transition-name:vt-vn"><img src="assets/virtualn-cover-v2.webp?v=1" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>バーチャルン</h3>
+            <p class="wk-what">教室と保健室の「あいだ」にいる小学生のための、話せるAIキャラクター。</p>
+            <ul class="wk-meta"><li class="r">動くプロトタイプ</li><li>チーム制作</li><li>リサーチ・コンセプト・試作</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+        <a class="wk  reveal" data-d="2" href="#/tsudanuma" onclick="go('tsudanuma');return false;">
+          <div class="wk-fig"><span class="wk-tab">体験デザイン</span><div class="wk-img" style="view-transition-name:vt-tsudanuma"><img src="assets/tsudanuma-cover-v2.webp?v=1" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>津田沼祭ブース</h3>
+            <p class="wk-what">スキルがなくても、子どもも大人も「自分だけのキャラ」を作れる学園祭ブース。</p>
+            <ul class="wk-meta"><li class="r">売上は予算比5倍</li><li>12名・約2ヶ月</li><li>企画・制作・運用アプリ</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+        <a class="wk  reveal" data-d="3" href="#/puipui" onclick="go('puipui');return false;">
+          <div class="wk-fig"><span class="wk-tab">プロダクト設計</span><div class="wk-img" style="view-transition-name:vt-puipui"><img src="assets/puipui-hero.jpg" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>PUIPUIモータース</h3>
+            <p class="wk-what">ひっぱり相撲で勝つ車をつくる演習課題。指定ギアをやめ、減速機を自作した。</p>
+            <ul class="wk-meta"><li class="r">優勝</li><li>6名・5週間</li><li>駆動系設計・ボディ制作</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+        <a class="wk  reveal" data-d="1" href="#/segtape" onclick="go('segtape');return false;">
+          <div class="wk-fig"><span class="wk-tab">プロダクト</span><div class="wk-img" style="view-transition-name:vt-segtape"><img src="assets/segtape-hero.jpg?v=2" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>Segtape</h3>
+            <p class="wk-what">安定している「理由」を、隠さず見せるテープ台。構造をそのままかたちにした。</p>
+            <ul class="wk-meta"><li>個人制作</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+        <a class="wk  reveal" data-d="2" href="#/site" onclick="go('site');return false;">
+          <div class="wk-fig"><span class="wk-tab">Web</span><div class="wk-img" style="view-transition-name:vt-site"><img src="assets/site-cover.jpg?v=1" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>This Site</h3>
+            <p class="wk-what">いま見ているこのサイト。ライブラリを使わず、設計から実装・公開まで。</p>
+            <ul class="wk-meta"><li>個人制作</li><li>AIと協働</li></ul>
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
+        <a class="wk  reveal" data-d="3" href="#/foto" onclick="go('foto');return false;">
+          <div class="wk-fig"><span class="wk-tab">写真</span><div class="wk-img" style="view-transition-name:vt-foto"><img src="assets/foto-hero.jpg" alt="" loading="lazy"></div></div>
+          <div class="wk-body">
+            <h3>Photo</h3>
+            <p class="wk-what">撮ることは、よく見ること。ふだん素通りするものの形や理由に気づくための写真。</p>
+            
+            <span class="wk-more">くわしく見る<i>→</i></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="works">
-    <div class="works-bg" id="works-bg"></div>
+  <section class="block about about-mini" id="about">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="label reveal">Selected Work</div>
-        <h2 class="h-sec reveal" data-d="1">プロジェクト</h2>
-      </div>
-      <div class="folders feat">
-        <div class="folder reveal" data-d="1" data-hero="assets/tsukulabon/cover.jpg?v=1" onclick="go('tsukulabon')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('tsukulabon');}" tabindex="0" role="button" aria-label="つくラボン">
-          <div class="folder-vis" style="view-transition-name:vt-tsukulabon" data-desc="学祭のキーホルダー屋が、本気でサイトを作った。頭の中の体験をAIと8日で形にし、Xで約20万回表示。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/tsukulabon/cover.jpg?v=1" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>つくラボン</h3>
-            <p>Web・体験デザイン</p>
-          </div>
+      <div class="am-grid">
+        <div class="self-figure reveal is-link" onclick="go('about')" tabindex="0" role="button" aria-label="詳しい自己紹介を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('about');}">
+          <img src="assets/about-me.webp?v=2" alt="竹を加工する制作風景">
         </div>
-        <div class="folder reveal" data-d="2" data-hero="assets/arco-cover.webp?v=2" onclick="go('arco')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('arco');}" tabindex="0" role="button" aria-label="Arco">
-          <div class="folder-vis" style="view-transition-name:vt-arco" data-desc="写真はあるのに、旅として繋がらない。旅の記録を6画面で再構成したモバイルアプリのUI/UX。動くプロトタイプ公開中。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/arco-cover.webp?v=2" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>Arco</h3>
-            <p>UI/UXデザイン</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="3" data-hero="assets/virtualn-cover.webp?v=2" onclick="go('vn')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('vn');}" tabindex="0" role="button" aria-label="バーチャルン">
-          <div class="folder-vis" style="view-transition-name:vt-vn" data-desc="小学生の「言えない不調」を保健室につなぐAIパートナー。リサーチから再定義・プロトタイプまで、チームで。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/virtualn-cover.webp?v=2" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>バーチャルン</h3>
-            <p>AI・UXデザイン</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="4" data-hero="assets/tsudanuma-hero.jpg" onclick="go('tsudanuma')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('tsudanuma');}" tabindex="0" role="button" aria-label="津田沼祭ブース">
-          <div class="folder-vis" style="view-transition-name:vt-tsudanuma" data-desc="「スキルがなくても主役になれる」。4つの制約を同時に満たす祭ブースの体験設計。12名・約2ヶ月。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/tsudanuma-hero.jpg" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>津田沼祭ブース</h3>
-            <p>UXデザイン</p>
-          </div>
-        </div>
-      </div>
-      <div class="folders sub">
-        <div class="folder reveal" data-d="1" data-hero="assets/puipui-hero.jpg" onclick="go('puipui')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('puipui');}" tabindex="0" role="button" aria-label="PUIPUIモータース">
-          <div class="folder-vis" style="view-transition-name:vt-puipui" data-desc="「指定ギアを使う」は規則ではなく、ただの慣習だった。前提を疑い、減速機を自作して挑んだ5週間。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/puipui-hero.jpg" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>PUIPUIモータース</h3>
-            <p>プロダクト設計</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="2" data-hero="assets/segtape-hero.jpg?v=2" onclick="go('segtape')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('segtape');}" tabindex="0" role="button" aria-label="Segtape">
-          <div class="folder-vis" style="view-transition-name:vt-segtape" data-desc="安定している「理由」を、隠さず見せるテープ台。構造をそのままかたちにしたプロダクト。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/segtape-hero.jpg?v=2" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>Segtape</h3>
-            <p>プロダクト</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="3" data-hero="assets/gokan-main.webp" onclick="location.href='gokan/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='gokan/';}" tabindex="0" role="link" aria-label="Gokan">
-          <div class="folder-vis" style="view-transition-name:vt-gokan" data-desc="“無駄の余白”を五感で感じる共創空間。今の学生に足りないものから逆算した空間設計。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/gokan-main.webp" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>Gokan</h3>
-            <p>空間デザイン</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="4" data-hero="assets/site-cover.jpg?v=1" onclick="go('site')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('site');}" tabindex="0" role="button" aria-label="This Site">
-          <div class="folder-vis" style="view-transition-name:vt-site" data-desc="「テンプレで作る」を、疑った。ライブラリゼロで設計から実装・公開までやり切ったこのサイト自身。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/site-cover.jpg?v=1" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>This Site</h3>
-            <p>Web・自作</p>
-          </div>
-        </div>
-        <div class="folder reveal" data-d="5" data-hero="assets/foto-hero.jpg" onclick="go('foto')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('foto');}" tabindex="0" role="button" aria-label="Photo">
-          <div class="folder-vis" style="view-transition-name:vt-foto" data-desc="撮ることは、よく見ること。「当たり前」に気づく観察の目を養った写真たち。">
-            <img class="folder-back" src="assets/folder-back.svg" alt="">
-            <div class="folder-sheet"><img src="assets/foto-hero.jpg" alt=""></div>
-            <img class="folder-front" src="assets/folder-front.svg" alt="">
-          </div>
-          <div class="folder-label">
-            <h3>Photo</h3>
-            <p>写真</p>
-          </div>
+        <div class="am-text">
+          <div class="label reveal">About me</div>
+          <h2 class="h-sec reveal" data-d="1">面白がって、やってみる。</h2>
+          <p class="reveal" data-d="2"><b>松村 和真</b>（まつむら かずま）。千葉工業大学 創造工学部 デザイン科学科 4年。</p>
+          <p class="reveal" data-d="2">身の回りの「当たり前」に立ち止まり、「なぜそうなっているのか」を問い直すことから制作を始める。新しいものは、まず使い倒す。AIも道具として手に馴染ませ、足りなければ自分で組む。</p>
+          <button class="am-btn reveal" data-d="3" onclick="go('about')">この人を、もっと知る →</button>
         </div>
       </div>
     </div>
@@ -1601,7 +1680,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
 
 <!-- ============ ABOUT ME DETAIL ============ -->
 <main id="view-about" class="view">
-  <button class="sg-back" onclick="go('home','about')">← About</button>
+  <button class="sg-back" onclick="go('home','about')">← Top</button>
 
   <section class="ab-intro" id="ab-intro">
     <div class="ab-intro-pin">
@@ -1645,6 +1724,27 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
     </div>
   </section>
 
+  <section class="ab-wrap ab-design">
+      <div class="about-stmt">
+        <div class="stmt-video reveal">
+          <video autoplay muted loop playsinline preload="auto" poster="assets/about-video-poster.jpg">
+            <source src="assets/about-video.mp4?v=3" type="video/mp4">
+          </video>
+        </div>
+        <div class="stmt-text">
+          <div class="label reveal">About my design</div>
+          <h2 class="stmt-title reveal" data-d="1"><span class="ln"><i>前提を疑い、</i></span><span class="ln"><i>形を問い直す。</i></span></h2>
+          <p class="stmt-body reveal" data-d="2">身の回りのモノや空間には、誰も疑わない「当たり前」が潜んでいる。私はその前提に立ち止まり、「なぜそうなっているのか」を問い直すことから制作を始める。問いが深まるほど、見えてくる形がある。</p>
+        </div>
+      </div>
+      <div class="beats">
+            <div class="beat reveal" data-d="1"><span class="beat-k">関心</span><p>いま惹かれているのは、人そのものを扱う学問——言語学・文化人類学・認知科学。人がどう世界を捉え、なぜそう振る舞うのかを知るほど、「当たり前」の奥に隠れた"本当の問題"が見えてくる。だから、問題を見つけて、解いていく。それが誰かのためになると信じているから、手が動く。</p></div>
+            <div class="beat reveal" data-d="2"><span class="beat-k">観察</span><p>その目は、写真で養われた。レンズ越しに世界を見ていると、ふだん素通りするものの形や理由に気づく。</p></div>
+            <div class="beat reveal" data-d="3"><span class="beat-k">道具</span><p>新しいものは、まず使い倒す。AIも道具として手に馴染ませ、足りなければ自分で組む。技術が変わることは、こわがるより面白がりたい。</p></div>
+            <div class="beat reveal" data-d="4"><span class="beat-k">これから</span><p>AIが普及していくなかでも、確かな軸を持っていたい。デザインの力を信じて、挑戦を続けられる作り手であり続ける。</p></div>
+          </div>
+  </section>
+
   <section class="ab-wrap">
     <div class="ab-cards">
       <div class="ab-card reveal" data-d="1"><h3>違和感が、止まらない。</h3><p>日常で「あれ、なんでこうなってるんだろう」が湧くと、その場でAIを相手に議論を始めてしまう。腑に落ちるまで、なかなか終われない。</p></div>
@@ -1670,7 +1770,8 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
       </div>
     </div>
     <div style="text-align:center;padding-bottom:80px">
-      <button class="back" style="font-size:15px" onclick="go('home','about')">← About へ戻る</button>
+      <button class="am-btn" onclick="go('home','works')">作品を見る →</button>
+      <div style="margin-top:18px"><button class="back" style="font-size:15px" onclick="go('home','about')">← トップへ戻る</button></div>
     </div>
   </section>
 </main>
@@ -1686,7 +1787,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
         <div class="scrim sg-scrim"></div>
       </div>
       <div class="sg-intro">
-        <div class="label">Project 03 / プロダクト</div>
+        <div class="label">プロダクト</div>
         <h1>安定している"理由"を、<br>隠さず見せるテープ台</h1>
         <p>前提を疑い、形を問い直す</p>
         <div class="sg-hint">SCROLL ↓</div>
@@ -1736,7 +1837,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
         <div class="scrim sg-scrim"></div>
       </div>
       <div class="sg-intro">
-        <div class="label">Project 01 / UXデザイン</div>
+        <div class="label">UXデザイン</div>
         <h1>「スキルがなくても主役になれる」<br>体験を設計した</h1>
         <p>実力 × 偶然性で、子どもも大人も主役になれる学園祭ブース</p>
         <div class="sg-hint">SCROLL ↓</div>
@@ -1799,7 +1900,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
         <div class="scrim sg-scrim"></div>
       </div>
       <div class="sg-intro">
-        <div class="label">Project 02 / プロダクト設計</div>
+        <div class="label">プロダクト設計</div>
         <h1>「指定ギアを使う」は規則ではなく、<br>ただの慣習だった</h1>
         <p>与えられたギアでは登れない。だから、原理に戻って自分で作った</p>
         <div class="sg-hint">SCROLL ↓</div>
@@ -1878,7 +1979,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
         <div class="scrim sg-scrim"></div>
       </div>
       <div class="sg-intro">
-        <div class="label">Project 04 / 空間デザイン</div>
+        <div class="label">空間デザイン</div>
         <h1>"無駄の余白"を、<br>五感で感じる共創空間</h1>
         <p>効率を手放す時間が、新しい発想を生む ／ 初期作品</p>
         <div class="sg-hint">SCROLL ↓</div>
@@ -1958,7 +2059,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
     <div class="arc-grain"></div>
     <div class="arc-wrap arc-hero-grid">
       <div class="arc-hero-text">
-        <div class="arc-label reveal">Project 06 / UI/UXデザイン</div>
+        <div class="arc-label reveal">UI/UXデザイン</div>
         <div class="arc-hero-brand reveal" data-d="1">
           <a class="arc-appicon" href="https://arcopuroto.netlify.app" target="_blank" rel="noopener" aria-label="Arcoプロトタイプを開く"><img src="assets/arco/logo.png" alt="Arco アプリアイコン"><span class="tip">タップで起動 ↗</span></a>
           <div>
@@ -2330,7 +2431,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
     <div class="st-hero-wall" aria-hidden="true"></div>
     <div class="st-grain"></div>
     <div class="st-wrap">
-      <div class="st-tag-row reveal">Project 07 / Web・自作</div>
+      <div class="st-tag-row reveal">Web・自作</div>
       <h1 class="st-logo reveal" data-d="1">This&nbsp;Site<span class="dot">.</span></h1>
       <div class="st-kind reveal" data-d="1">いま見ているサイトそのもの ／ Web</div>
       <p class="st-tagline reveal" data-d="2">「テンプレで作る」を、疑った。</p>
@@ -2421,7 +2522,7 @@ body.hv2-adv #hv2Ttext{position:absolute;inset:0;opacity:0}
   <header class="tk-hero">
     <div class="tk-wrap tk-hero-grid">
       <div class="tk-box tk-hero-card reveal" style="view-transition-name:vt-tsukulabon">
-        <div class="tk-tag">Project 08 / Web・体験デザイン</div>
+        <div class="tk-tag">Web・体験デザイン</div>
         <img class="tk-logo" src="assets/tsukulabon/logo.svg?v=1" alt="つくラボン">
         <h1><span class="ln">学祭のキーホルダー屋が、</span><span class="ln"><em>本気で</em>サイトを作った。</span></h1>
         <p class="tk-sub">頭の中にあった「こういう体験にしたい」を、AIと一緒に8日間で形にした、学祭ブースの公式サイト。何も知らない人にも届いて、紹介したXの投稿は約20万回表示された。</p>
@@ -3552,7 +3653,7 @@ const board=document.getElementById("hv2Board");
 let order=["crow","koi","orca","sakurariver","tokyo","corridor","cityaerial","sunset2",
   "moto","snow","redgrid","forest","glassb","snowlot","rabbit","horse","danchi","park"].map(n=>IDX[n]);
 let li=1,busy=false,introDone=false,booted=false;
-let shuffles=0,released=false;
+let shuffles=0,released=true; /* v2: never lock page scroll */
 const tiles=PHOTOS.map((p,i)=>{
   const d=document.createElement("div");d.className="hv2-tile hidden";
   const im=document.createElement("img");im.src=p.s;im.alt="";d.appendChild(im);
@@ -3604,7 +3705,8 @@ if("IntersectionObserver" in window){
 const homeActive=()=>{const v=document.getElementById("view-home");return v&&v.classList.contains("active")};
 const heroUsable=()=>heroVisible&&!document.hidden&&homeActive();
 const atTop=()=>hero.getBoundingClientRect().top>-40;
-function syncTouch(){hero.style.touchAction=(released&&!dive.on&&!holdActive)?"pan-y":"none"}
+function syncTouch(){hero.style.touchAction=(!introDone||(!dive.on&&!holdActive))?"pan-y":"none"}
+function showDown(){document.body.classList.add("hv2-ready");dnEl.classList.add("on");const f=()=>{if(scrollY>30){dnEl.classList.remove("on");removeEventListener("scroll",f)}};addEventListener("scroll",f,{passive:true})}
 const dnEl=document.getElementById("hv2Down");
 function release(){
   if(released)return;released=true;
@@ -3727,14 +3829,15 @@ function rectTween(el,from,to,dur,easeFn,done){
 /* intro (A reversed -> mosaic, 10 photos) */
 const titleWrap=document.getElementById("hv2TitleWrap");
 let introSkip=false,revealCb=null;
-const CHAIN_NAMES=["crow","koi","orca","sakurariver","tokyo","corridor","cityaerial","redgrid","moto","park"];
+const CHAIN_NAMES=["crow","orca","tokyo","corridor","park"]; /* v2: 5 photos, ~3s */
+let SEEN=false;try{SEEN=sessionStorage.getItem("hv2seen")==="1";sessionStorage.setItem("hv2seen","1")}catch(e){}
 function finishIntro(){
   if(introDone)return;introDone=true;
   lastTouch=performance.now();
   diveEnd();
   apply(false);
   titleWrap.classList.add("on");
-  cueEl.classList.add("on");
+  showDown();
   placeTapCue();
   revealCb&&revealCb();
 }
@@ -3743,13 +3846,13 @@ function instantState(){
   lastTouch=performance.now();
   apply(false);
   titleWrap.classList.add("on");
-  cueEl.classList.add("on");
+  showDown();
   placeTapCue();
 }
 function runIntro(){
   const chain=CHAIN_NAMES.map(n=>IDX[n]);
   const DEPTH=chain.length-1;
-  if(RM){finishIntro();return}
+  if(RM||SEEN){finishIntro();return}
   diveSetup(chain);
   const L=layoutSet()[li];
   order.forEach((pi,slot)=>{
@@ -3757,9 +3860,9 @@ function runIntro(){
     if(slot<L.length){t.classList.remove("anim","hidden");setRect(t,offRect(L[slot]));t.classList.toggle("stage",slot===0)}
   });
   tiles[IDX.crow].classList.add("hidden");
-  const HOLD=360,LAND=950;
-  const SEGW=[1.45,1.0,0.7,0.55,0.5,0.5,0.65,0.95,1.55];
-  const ZOOM=5800;
+  const HOLD=160,LAND=800;
+  const SEGW=[1.25,0.8,0.8,1.3];
+  const ZOOM=1900;
   const SEGSUM=SEGW.reduce((a,b)=>a+b,0);
   const SEGD=SEGW.map(w=>w/SEGSUM*ZOOM);
   const t0=performance.now();
@@ -3876,6 +3979,7 @@ function stageDive(){
 let armed=true,lastWheelT=0;
 hero.addEventListener("wheel",e=>{
   if(!heroUsable())return;
+  if(!introDone){introSkip=true;return} /* v2: scrolling skips the intro, page keeps scrolling */
   const nw=performance.now();
   if(nw-lastWheelT>180)armed=true;
   lastWheelT=nw;
@@ -3899,7 +4003,7 @@ let ty=null,moved=false;
 hero.addEventListener("pointerdown",e=>{
   if(!heroUsable())return;
   ty=e.clientY;moved=false;touch();
-  if(!introDone&&!released)introSkip=true;
+  if(!introDone)introSkip=true;
 });
 hero.addEventListener("pointermove",e=>{
   if(ty===null||!heroUsable())return;
@@ -3922,6 +4026,7 @@ hero.addEventListener("pointerup",()=>{
 });
 addEventListener("keydown",e=>{
   if(!heroUsable()||!atTop())return;
+  if(!introDone){introSkip=true;return}
   if(dive.on){
     if(holdActive)enterExplore();
     if(exploreOn){
@@ -4059,7 +4164,7 @@ async function prepare(){
     const im=new Image();im.src=PHOTOS[IDX[n]].s;
     return im.decode().catch(()=>{});
   });
-  const cap=new Promise(r=>setTimeout(r,8000));
+  const cap=new Promise(r=>setTimeout(r,3000));
   await Promise.race([Promise.all(waits),cap]);
   if(document.fonts&&document.fonts.ready){
     await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2000))]);
@@ -4085,5 +4190,25 @@ document.addEventListener("DOMContentLoaded",()=>{
 })();
 </script>
 
+<script>
+/* v2: "next project" at the end of every project view */
+(function(){
+  const W=[{"id": "tsukulabon", "name": "つくラボン", "cat": "Web・体験デザイン", "img": "assets/tsukulabon/cover.jpg?v=1", "what": "学祭ブースの公式サイト。頭の中にあった「こういう体験にしたい」を、AIと一緒に8日間で形にした。", "href": ""}, {"id": "arco", "name": "Arco", "cat": "UI/UXデザイン", "img": "assets/arco-cover-v2.webp?v=1", "what": "旅のあとに、スマホのデータと仲間の記録から「もう一つの旅」を再構成するiOSアプリの提案。", "href": ""}, {"id": "gokan", "name": "Gokan", "cat": "建築・空間デザイン", "img": "assets/gokan-main.webp", "what": "駅前キャンパスの芝の丘に、学生・地域の人・企業が共にものをつくる施設を設計した。", "href": "gokan/"}, {"id": "vn", "name": "バーチャルン", "cat": "AI・UXデザイン", "img": "assets/virtualn-cover-v2.webp?v=1", "what": "教室と保健室の「あいだ」にいる小学生のための、話せるAIキャラクター。", "href": ""}, {"id": "tsudanuma", "name": "津田沼祭ブース", "cat": "体験デザイン", "img": "assets/tsudanuma-cover-v2.webp?v=1", "what": "スキルがなくても、子どもも大人も「自分だけのキャラ」を作れる学園祭ブース。", "href": ""}, {"id": "puipui", "name": "PUIPUIモータース", "cat": "プロダクト設計", "img": "assets/puipui-hero.jpg", "what": "ひっぱり相撲で勝つ車をつくる演習課題。指定ギアをやめ、減速機を自作した。", "href": ""}, {"id": "segtape", "name": "Segtape", "cat": "プロダクト", "img": "assets/segtape-hero.jpg?v=2", "what": "安定している「理由」を、隠さず見せるテープ台。構造をそのままかたちにした。", "href": ""}, {"id": "site", "name": "This Site", "cat": "Web", "img": "assets/site-cover.jpg?v=1", "what": "いま見ているこのサイト。ライブラリを使わず、設計から実装・公開まで。", "href": ""}, {"id": "foto", "name": "Photo", "cat": "写真", "img": "assets/foto-hero.jpg", "what": "撮ることは、よく見ること。ふだん素通りするものの形や理由に気づくための写真。", "href": ""}];
+  W.forEach((p,i)=>{
+    if(p.href)return;
+    const view=document.getElementById('view-'+p.id);if(!view)return;
+    const n=W[(i+1)%W.length];
+    const sec=document.createElement('section');sec.className='nx';
+    const href=n.href||('#/'+n.id);
+    sec.innerHTML='<div class="nx-in"><span class="nx-k">Next</span>'+
+      '<a class="nx-card" href="'+href+'"><span class="nx-img"><img loading="lazy" alt="" src="'+n.img+'"></span>'+
+      '<span class="nx-t"><i>'+n.cat+'</i><b>'+n.name+'</b><em>'+n.what+'</em></span><span class="nx-ar">→</span></a>'+
+      '<button class="nx-all" type="button">作品一覧へ戻る</button></div>';
+    if(!n.href)sec.querySelector('.nx-card').addEventListener('click',e=>{e.preventDefault();go(n.id)});
+    sec.querySelector('.nx-all').addEventListener('click',()=>go('home','works'));
+    view.appendChild(sec);
+  });
+})();
+</script>
 </body>
 </html>
